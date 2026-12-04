@@ -15,6 +15,7 @@ class ScriptTask(GameUi, PetsAssets):
         self.goto_page(page_main)
         con: PetsConfig = self.config.pets.pets_config
         # 进入
+        _pet_fallback_n = 0
         while 1:
             self.screenshot()
             if self.appear(self.I_PET_FEAST):
@@ -23,6 +24,11 @@ class ScriptTask(GameUi, PetsAssets):
                 continue
             if self.appear_then_click(self.I_PET_CLAW, interval=1):
                 continue
+            # 2026-12-03 皮肤改版兜底：部分庭院皮肤(如雪月夜)无爪印/宠物屋牌，
+            # 宠物直接坐在庭院右侧 ~(1077,437)，定时点击等 FEAST 面板出现
+            _pet_fallback_n += 1
+            if _pet_fallback_n % 10 == 0:
+                self.device.click(x=1077, y=437, control_name='pet_house_fallback')
         logger.info('Enter Pets')
         # if con.pets_happy:
         #     self._play()

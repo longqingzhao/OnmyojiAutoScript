@@ -258,7 +258,7 @@ class ConnectionAttr:
 
     @cached_property
     def adb_client(self) -> AdbClient:
-        host = '127.0.0.1'
+        host = os.environ.get('ANDROID_ADB_SERVER_ADDRESS', None) or '127.0.0.1'
         port = 5037
 
         # Trying to get adb port from env

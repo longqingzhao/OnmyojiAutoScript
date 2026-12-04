@@ -1,0 +1,56 @@
+# OAS on Linux：OAS 服务 + Android 容器（redroid）
+#
+# 用法（在宿主机上、本目录内执行）：
+#   docker compose up -d android
+#   ./setup-device.sh                  # 等开机、校验 1280x720、截图自检
+#   ./setup-device.sh /path/onmyoji.apk # 顺便安装游戏（首次需要手动登录）
+#   docker compose up -d oas
+#
+# 说明：
+#   - android 用的是 redroid（Android 12，对应工程文档推荐的 MuMu 12 / Android 12 这一代）
+#   - oas 用 host 网络，这样 127.0.0.1:5555 就是 redroid 的 adb 端口，
+#     serial 直接写 127.0.0.1:5555 即可（工程里 127.0.0.1:* 会走模拟器分支）
+#
+# 正式环境注意：按仓库规范，OAS 镜像必须由 CI（GitHub Actions）构建并推送到 ACR，
+# 部署时只从 ACR 拉取；本文件里的 build 段只用于开发/验证。
+
+services:
+  android:
+    image: redroid/redroid:12.0.0-latest
+    container_name: oas-android
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - "5555:5555"
+    volumes:
+      - oas-android-data:/data
+    # 有独立显卡/核显直通需求时，把 gpu_mode 改成 host 并放开 devices
+    # devices:
+    #   - /dev/dri:/dev/dri
+    command:
+      - androidboot.redroid_width=1280
+      - androidboot.redroid_height=720
+      - androidboot.redroid_dpi=240
+      # - androidboot.redroid_gpu_mode=host   # 默认 guest（SwiftShader 软件渲染）
+
+  oas:
+    image: ${OAS_IMAGE:-oas-env:local}
+    build:
+      context: ../docker
+      dockerfile: Dockerfile
+    container_name: oas-env
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - android
+    environment:
+      - TZ=Asia/Shanghai
+      - OAS_ADB_SERIAL=127.0.0.1:5555
+      - OAS_WEB_HOST=0.0.0.0
+      - OAS_WEB_PORT=22267
+    volumes:
+      - ../..:/app/OnmyojiAutoScript:rw
+      - /etc/localtime:/etc/localtime:ro
+
+volumes:
+  oas-android-data:

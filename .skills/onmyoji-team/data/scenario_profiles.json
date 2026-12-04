@@ -1,0 +1,112 @@
+{
+  "_comment": "场景档案：每个场景需要的角色位、推荐御魂、难度、速度要求。所有数值 tunable=true，可按实战（effectiveness.json 自学习）调整。",
+  "orochi": {
+    "name": "御魂副本·悲鸣",
+    "task_names": ["Orochi"],
+    "difficulty": 0.85,
+    "speed_req": 160,
+    "tunable": true,
+    "slots": [
+      {"role": "pull_bar", "count": 1, "soul": "招财猫", "note": "一速拉条，速度达标为先"},
+      {"role": "aoe_output", "count": 2, "soul": "破势/心眼", "note": "清小怪+压血线"},
+      {"role": "fire", "count": 1, "soul": "火灵", "note": "供火"},
+      {"role": "shield", "count": 1, "soul": "蚌精", "note": "防蛇的反击/暴走"}
+    ]
+  },
+  "sougenbi": {
+    "name": "业原火",
+    "task_names": ["Sougenbi"],
+    "difficulty": 0.55,
+    "speed_req": 140,
+    "tunable": true,
+    "slots": [
+      {"role": "aoe_output", "count": 1, "soul": "心眼/针女", "note": "主力清场"},
+      {"role": "single_output", "count": 1, "soul": "破势", "note": "点杀 BOSS"},
+      {"role": "pull_bar", "count": 1, "soul": "招财猫", "note": "拉条提速"},
+      {"role": "fire", "count": 1, "soul": "火灵", "note": "供火"},
+      {"role": "heal", "count": 1, "soul": "树妖", "note": "续航"}
+    ]
+  },
+  "fallen_sun": {
+    "name": "日轮之痺·叁层",
+    "task_names": ["FallenSun"],
+    "difficulty": 0.9,
+    "speed_req": 170,
+    "tunable": true,
+    "slots": [
+      {"role": "aoe_output", "count": 1, "soul": "针女", "note": "多段群伤吃针女"},
+      {"role": "single_output", "count": 1, "soul": "心眼/荒骷髅", "note": "斩杀阶段"},
+      {"role": "pull_bar", "count": 1, "soul": "招财猫", "note": "速度要求最高的场景"},
+      {"role": "fire", "count": 1, "soul": "火灵", "note": "供火"},
+      {"role": "cleanse", "count": 1, "soul": "蚌精", "note": "日轮有 debuff，需驱散；无驱散可换 heal/shield"}
+    ]
+  },
+  "realm_raid": {
+    "name": "寮突破/道馆进攻",
+    "task_names": ["RealmRaid"],
+    "difficulty": 0.6,
+    "speed_req": 150,
+    "tunable": true,
+    "slots": [
+      {"role": "aoe_output", "count": 2, "soul": "破势", "note": "速刷防守队"},
+      {"role": "pull_bar", "count": 1, "soul": "招财猫", "note": "一速"},
+      {"role": "fire", "count": 1, "soul": "火灵", "note": "供火"},
+      {"role": "heal", "count": 1, "soul": "树妖", "note": "防翻车续航"}
+    ]
+  },
+  "exploration": {
+    "name": "探索副本（带狗粮）",
+    "task_names": ["Exploration"],
+    "difficulty": 0.3,
+    "speed_req": 120,
+    "tunable": true,
+    "slots": [
+      {"role": "aoe_output", "count": 1, "soul": "破势", "note": "一波清"},
+      {"role": "pull_bar", "count": 1, "soul": "招财猫", "note": "拉条"},
+      {"role": "fire", "count": 1, "soul": "火灵/招财猫", "note": "供火"},
+      {"role": "any", "count": 2, "soul": "-", "note": "狗粮位"}
+    ]
+  },
+  "dokan": {
+    "name": "斗鱼道馆/道馆突破",
+    "task_names": ["Dokan"],
+    "difficulty": 0.65,
+    "speed_req": 155,
+    "tunable": true,
+    "slots": [
+      {"role": "aoe_output", "count": 1, "soul": "破势", "note": "清场"},
+      {"role": "single_output", "count": 1, "soul": "破势", "note": "点杀高威胁目标"},
+      {"role": "shield", "count": 1, "soul": "蚌精", "note": "防对方输出"},
+      {"role": "fire", "count": 1, "soul": "火灵", "note": "供火"},
+      {"role": "heal", "count": 1, "soul": "树妖", "note": "续航"}
+    ]
+  },
+  "duel": {
+    "name": "斗技（PVP）",
+    "task_names": ["Duel"],
+    "difficulty": 0.75,
+    "speed_req": 180,
+    "tunable": true,
+    "slots": [
+      {"role": "single_output", "count": 1, "soul": "破势", "note": "点杀核心"},
+      {"role": "aoe_output", "count": 1, "soul": "针女", "note": "补伤害"},
+      {"role": "pull_bar", "count": 1, "soul": "招财猫", "note": "抢一速"},
+      {"role": "fire", "count": 1, "soul": "火灵", "note": "供火"},
+      {"role": "cleanse", "count": 1, "soul": "蚌精/幽谷响", "note": "驱散控制；无则换 shield"}
+    ]
+  },
+  "secret": {
+    "name": "秘闻副本",
+    "task_names": ["Secret"],
+    "difficulty": 0.7,
+    "speed_req": 145,
+    "tunable": true,
+    "slots": [
+      {"role": "aoe_output", "count": 1, "soul": "针女", "note": "主力"},
+      {"role": "heal", "count": 1, "soul": "树妖", "note": "持久战"},
+      {"role": "shield", "count": 1, "soul": "蚌精", "note": "减伤"},
+      {"role": "fire", "count": 1, "soul": "火灵", "note": "供火"},
+      {"role": "pull_bar", "count": 1, "soul": "招财猫", "note": "拉条"}
+    ]
+  }
+}

@@ -1,0 +1,1923 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "coordinate_space": "720p (1280x720)，与 input tap 一致",
+  "pages": {
+    "page_main": {
+      "desc": "庭院主页",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_main.png",
+          "roi": [
+            807,
+            108,
+            76,
+            45
+          ],
+          "threshold": 0.95,
+          "note": "默认庭院标志，昼夜/皮肤敏感"
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_main_regress.png",
+          "roi": [
+            1080,
+            590,
+            56,
+            64
+          ],
+          "threshold": 0.75,
+          "note": "回归皮肤"
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_team.png",
+          "roi": [
+            395,
+            590,
+            38,
+            48
+          ],
+          "threshold": 0.7,
+          "note": "底部组队图标，各皮肤/昼夜稳定"
+        }
+      ]
+    },
+    "page_exploration": {
+      "desc": "探索主页",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_exploration.png",
+          "roi": [
+            1152,
+            148,
+            21,
+            22
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_shikigami_records": {
+      "desc": "式神录",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_records.png",
+          "roi": [
+            269,
+            71,
+            55,
+            50
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_summon": {
+      "desc": "召唤",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_summon.png",
+          "roi": [
+            750,
+            580,
+            30,
+            28
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_mall_recommend": {
+      "desc": "商店推荐页",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_mall_recommend.png",
+          "roi": [
+            930,
+            12,
+            42,
+            37
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_mall": {
+      "desc": "商店",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_mall.png",
+          "roi": [
+            1087,
+            413,
+            47,
+            114
+          ],
+          "threshold": 0.6
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_mall_purple.png",
+          "roi": [
+            231,
+            455,
+            131,
+            78
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_town": {
+      "desc": "町中",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_town.png",
+          "roi": [
+            1026,
+            106,
+            68,
+            82
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_act_list": {
+      "desc": "活动列表",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_act_list.png",
+          "roi": [
+            112,
+            13,
+            125,
+            44
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_daily": {
+      "desc": "花合战",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_daily.png",
+          "roi": [
+            28,
+            515,
+            58,
+            62
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_onmyodo": {
+      "desc": "阴阳术",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_onmyodo.png",
+          "roi": [
+            1166,
+            117,
+            84,
+            547
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_friends": {
+      "desc": "好友",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_friends.png",
+          "roi": [
+            27,
+            251,
+            29,
+            47
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    "page_guild": {
+      "desc": "阴阳寮",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_guild.png",
+          "roi": [
+            1072,
+            630,
+            49,
+            46
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_team": {
+      "desc": "组队",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_team.png",
+          "roi": [
+            32,
+            585,
+            82,
+            65
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_collection": {
+      "desc": "图鉴",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_collection.png",
+          "roi": [
+            380,
+            620,
+            100,
+            100
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_travel": {
+      "desc": "珍旅居",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_travel.png",
+          "roi": [
+            1134,
+            583,
+            78,
+            77
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_realm_raid": {
+      "desc": "结界突破(个人)",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_realm_raid.png",
+          "roi": [
+            129,
+            632,
+            52,
+            48
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    "page_kekkai_toppa": {
+      "desc": "寮突破",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_kekkai_toppa.png",
+          "roi": [
+            1065,
+            3,
+            203,
+            61
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_awake_zones": {
+      "desc": "觉醒",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_awake.png",
+          "roi": [
+            165,
+            533,
+            39,
+            45
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_soul_zones": {
+      "desc": "八岐大蛇/御魂",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_soul_zones.png",
+          "roi": [
+            1188,
+            635,
+            48,
+            46
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_goryou_realm": {
+      "desc": "御灵",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_goryou.png",
+          "roi": [
+            880,
+            8,
+            30,
+            39
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_delegation": {
+      "desc": "式神委派",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_delegation.png",
+          "roi": [
+            839,
+            132,
+            49,
+            45
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_secret_zones": {
+      "desc": "秘闻",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_secret_zones.png",
+          "roi": [
+            1145,
+            592,
+            110,
+            119
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_area_boss": {
+      "desc": "地域鬼王",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_area_boss.png",
+          "roi": [
+            20,
+            320,
+            150,
+            130
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_heian_kitan": {
+      "desc": "平安奇谭",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_heian_kitan.png",
+          "roi": [
+            27,
+            48,
+            47,
+            39
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_bondling_fairyland": {
+      "desc": "契灵之境",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_bondling_fairyland.png",
+          "roi": [
+            614,
+            660,
+            56,
+            49
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_hero_test": {
+      "desc": "英杰试炼",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_hero_test.png",
+          "roi": [
+            148,
+            10,
+            133,
+            48
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_six_gates": {
+      "desc": "六道之门(月之海/香行域/错季森/净佛刹/真言塔/孔雀国)",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_moon_sea.png",
+          "roi": [
+            347,
+            163,
+            29,
+            106
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_duel": {
+      "desc": "斗技",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_duel.png",
+          "roi": [
+            149,
+            16,
+            64,
+            38
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_demon_encounter": {
+      "desc": "逢魔之时",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_demon_encounter_2.png",
+          "roi": [
+            501,
+            441,
+            53,
+            122
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_hunt": {
+      "desc": "狩猎战",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_hunt.png",
+          "roi": [
+            575,
+            30,
+            46,
+            25
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    "page_hyakkiyakou": {
+      "desc": "百鬼夜行",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_kyakkiyakou.png",
+          "roi": [
+            1062,
+            564,
+            84,
+            73
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_draft_duel": {
+      "desc": "协同对弈",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_draft_duel.png",
+          "roi": [
+            1051,
+            612,
+            56,
+            58
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    "page_entertainment": {
+      "desc": "町中娱乐区域",
+      "check": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_check_entertainment.png",
+          "roi": [
+            151,
+            18,
+            102,
+            40
+          ],
+          "threshold": 0.8
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "id": "main->exploration",
+      "from": "page_main",
+      "to": "page_exploration",
+      "confidence": 0.9,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_exploration.png",
+          "roi": [
+            100,
+            58,
+            800,
+            380
+          ],
+          "roi_front": [
+            232,
+            100,
+            56,
+            92
+          ],
+          "threshold": 0.75,
+          "note": "秋景灯笼"
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_exploration_night.png",
+          "roi": [
+            100,
+            58,
+            800,
+            380
+          ],
+          "roi_front": [
+            652,
+            105,
+            56,
+            85
+          ],
+          "threshold": 0.7,
+          "note": "夜樱灯笼，会摇摆"
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_exploration_regress2.png",
+          "roi": [
+            400,
+            85,
+            320,
+            170
+          ],
+          "roi_front": [
+            636,
+            103,
+            40,
+            64
+          ],
+          "threshold": 0.75,
+          "note": "回归·枫叶日间"
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_exploration_gold.png",
+          "roi": [
+            100,
+            58,
+            800,
+            380
+          ],
+          "roi_front": [
+            722,
+            210,
+            40,
+            85
+          ],
+          "threshold": 0.75,
+          "note": "金蓝绘忆红牌"
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_exploration_snow.png",
+          "roi": [
+            100,
+            58,
+            800,
+            380
+          ],
+          "roi_front": [
+            437,
+            128,
+            60,
+            97
+          ],
+          "threshold": 0.75,
+          "note": "雪月夜玉兔灯笼"
+        },
+        {
+          "type": "ocr",
+          "keyword": "探",
+          "roi": [
+            0,
+            58,
+            1050,
+            340
+          ],
+          "note": "皮肤轮换兜底，竖排小字需分块3x放大扫描"
+        },
+        {
+          "type": "ocr",
+          "keyword": "索",
+          "roi": [
+            0,
+            58,
+            1050,
+            340
+          ],
+          "note": "竖排只检出「索」"
+        }
+      ]
+    },
+    {
+      "id": "main->shikigami_records",
+      "from": "page_main",
+      "to": "page_shikigami_records",
+      "confidence": 0.95,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_shikigami_records.png",
+          "roi": [
+            1080,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            1080,
+            590,
+            56,
+            64
+          ],
+          "threshold": 0.7
+        }
+      ],
+      "hits": 1,
+      "misses": 0,
+      "exec_times_ms": [
+        9415
+      ],
+      "avg_exec_time_ms": 9415.0,
+      "min_exec_time_ms": 9415
+    },
+    {
+      "id": "main->summon",
+      "from": "page_main",
+      "to": "page_summon",
+      "confidence": 0.9,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_summon.png",
+          "roi": [
+            571,
+            153,
+            586,
+            124
+          ],
+          "roi_front": [
+            1073,
+            174,
+            57,
+            65
+          ],
+          "threshold": 0.7
+        },
+        {
+          "type": "ocr",
+          "keyword": "召唤",
+          "roi": [
+            0,
+            58,
+            1050,
+            500
+          ],
+          "note": "各皮肤竖排字牌，score 放宽到 0.35"
+        }
+      ],
+      "hits": 0,
+      "misses": 0
+    },
+    {
+      "id": "main->mall_recommend",
+      "from": "page_main",
+      "to": "page_mall_recommend",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_mall.png",
+          "roi": [
+            601,
+            613,
+            163,
+            78
+          ],
+          "roi_front": [
+            664,
+            661,
+            40,
+            18
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "main->town",
+      "from": "page_main",
+      "to": "page_town",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_town.png",
+          "roi": [
+            200,
+            120,
+            951,
+            298
+          ],
+          "roi_front": [
+            706,
+            249,
+            61,
+            57
+          ],
+          "threshold": 0.6
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_town_regress.png",
+          "roi": [
+            960,
+            290,
+            180,
+            160
+          ],
+          "roi_front": [
+            1013,
+            330,
+            48,
+            68
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "main->onmyodo",
+      "from": "page_main",
+      "to": "page_onmyodo",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_onmyodo.png",
+          "roi": [
+            960,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            960,
+            590,
+            39,
+            36
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "main->friends",
+      "from": "page_main",
+      "to": "page_friends",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_friends.png",
+          "roi": [
+            845,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            845,
+            590,
+            55,
+            55
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "main->daily",
+      "from": "page_main",
+      "to": "page_daily",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_daily.png",
+          "roi": [
+            735,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            790,
+            618,
+            49,
+            40
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "main->guild",
+      "from": "page_main",
+      "to": "page_guild",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_guild.png",
+          "roi": [
+            495,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            495,
+            590,
+            50,
+            22
+          ],
+          "threshold": 0.7,
+          "method": "Masked template matching"
+        }
+      ]
+    },
+    {
+      "id": "main->team",
+      "from": "page_main",
+      "to": "page_team",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_team.png",
+          "roi": [
+            395,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            395,
+            590,
+            38,
+            48
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "main->collection",
+      "from": "page_main",
+      "to": "page_collection",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_collection.png",
+          "roi": [
+            70,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            70,
+            590,
+            36,
+            41
+          ],
+          "threshold": 0.7
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_collection_regress.png",
+          "roi": [
+            60,
+            580,
+            140,
+            120
+          ],
+          "roi_front": [
+            82,
+            598,
+            66,
+            80
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "main->travel",
+      "from": "page_main",
+      "to": "page_travel",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_main_goto_travel.png",
+          "roi": [
+            170,
+            590,
+            120,
+            100
+          ],
+          "roi_front": [
+            170,
+            590,
+            64,
+            61
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "main->act_list",
+      "from": "page_main",
+      "to": "page_act_list",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/additional/additional_act_list_expand.png",
+          "roi": [
+            1162,
+            110,
+            92,
+            103
+          ],
+          "roi_front": [
+            1186,
+            141,
+            40,
+            41
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->awake_zones",
+      "from": "page_exploration",
+      "to": "page_awake_zones",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_awake_zone.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            161,
+            633,
+            47,
+            44
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->soul_zones",
+      "from": "page_exploration",
+      "to": "page_soul_zones",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_soul_zone.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            69,
+            633,
+            46,
+            39
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->realm_raid",
+      "from": "page_exploration",
+      "to": "page_realm_raid",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_realm_raid.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            354,
+            636,
+            49,
+            38
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->goryou_realm",
+      "from": "page_exploration",
+      "to": "page_goryou_realm",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_goryou_realm.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            353,
+            639,
+            47,
+            45
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exploration->delegation",
+      "from": "page_exploration",
+      "to": "page_delegation",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_delegation.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            448,
+            634,
+            54,
+            39
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->secret_zones",
+      "from": "page_exploration",
+      "to": "page_secret_zones",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_secret_zones.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            546,
+            635,
+            51,
+            42
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->area_boss",
+      "from": "page_exploration",
+      "to": "page_area_boss",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_area_boss.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            642,
+            638,
+            50,
+            38
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->hero_test",
+      "from": "page_exploration",
+      "to": "page_hero_test",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_hero_test.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            829,
+            634,
+            58,
+            56
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->heian_kitan",
+      "from": "page_exploration",
+      "to": "page_heian_kitan",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_heian_kitan.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            739,
+            643,
+            52,
+            44
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->bondling_fairyland",
+      "from": "page_exploration",
+      "to": "page_bondling_fairyland",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_goto_bondling_fairyland.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            1024,
+            635,
+            52,
+            47
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->six_gates",
+      "from": "page_exploration",
+      "to": "page_six_gates",
+      "confidence": 0.75,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "note": "入口位随当前轮换活动变化，右下角 930,635 附近，候选模板六个（月之海/香行域/错季森/净佛刹/真言塔/孔雀国）",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_to_moon_sea.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            930,
+            635,
+            49,
+            44
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_to_incense_realm.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            930,
+            635,
+            49,
+            44
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_to_seasonrift_forest.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            930,
+            635,
+            49,
+            44
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_to_pure_buddha_realm.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            930,
+            635,
+            49,
+            44
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_to_mantra_tower.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            930,
+            635,
+            49,
+            44
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_exploration_to_peacock_kingdom.png",
+          "roi": [
+            33,
+            619,
+            1150,
+            99
+          ],
+          "roi_front": [
+            930,
+            635,
+            49,
+            44
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exploration->main",
+      "from": "page_exploration",
+      "to": "page_main",
+      "confidence": 0.9,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GlobalGame/ui/ui_ui_back_yellow.png",
+          "roi": [
+            0,
+            0,
+            120,
+            100
+          ],
+          "threshold": 0.8,
+          "note": "I_UI_BACK_YELLOW 通用返回"
+        }
+      ]
+    },
+    {
+      "id": "summon->main",
+      "from": "page_summon",
+      "to": "page_main",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_summon_goto_main.png",
+          "roi": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "roi_front": [
+            27,
+            5,
+            49,
+            51
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GlobalGame/ui/ui_ui_back_yellow.png",
+          "roi": [
+            0,
+            0,
+            120,
+            100
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "shikigami_records->main",
+      "from": "page_shikigami_records",
+      "to": "page_main",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GlobalGame/ui/ui_ui_back_yellow.png",
+          "roi": [
+            0,
+            0,
+            120,
+            100
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "town->main",
+      "from": "page_town",
+      "to": "page_main",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_town_goto_main.png",
+          "roi": [
+            302,
+            216,
+            868,
+            127
+          ],
+          "roi_front": [
+            1017,
+            231,
+            78,
+            73
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "town->duel",
+      "from": "page_town",
+      "to": "page_duel",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_town_goto_duel.png",
+          "roi": [
+            357,
+            126,
+            657,
+            100
+          ],
+          "roi_front": [
+            756,
+            142,
+            48,
+            68
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "town->demon_encounter",
+      "from": "page_town",
+      "to": "page_demon_encounter",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_town_goto_demon_encounter.png",
+          "roi": [
+            232,
+            121,
+            873,
+            100
+          ],
+          "roi_front": [
+            617,
+            135,
+            51,
+            75
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "town->hunt",
+      "from": "page_town",
+      "to": "page_hunt",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_town_goto_hunt.png",
+          "roi": [
+            275,
+            122,
+            520,
+            100
+          ],
+          "roi_front": [
+            475,
+            138,
+            46,
+            69
+          ],
+          "threshold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "town->draft_duel",
+      "from": "page_town",
+      "to": "page_draft_duel",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_town_goto_draft_duel.png",
+          "roi": [
+            170,
+            145,
+            567,
+            100
+          ],
+          "roi_front": [
+            335,
+            159,
+            55,
+            72
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "town->hyakkiyakou",
+      "from": "page_town",
+      "to": "page_hyakkiyakou",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_town_goto_hyakkiyakou.png",
+          "roi": [
+            827,
+            149,
+            148,
+            100
+          ],
+          "roi_front": [
+            880,
+            165,
+            53,
+            69
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "town->entertainment",
+      "from": "page_town",
+      "to": "page_entertainment",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_town_goto_entertainment.png",
+          "roi": [
+            201,
+            144,
+            35,
+            26
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "realm_raid->kekkai_toppa",
+      "from": "page_realm_raid",
+      "to": "page_kekkai_toppa",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/RyouToppa/assets/ryou_toppa.png",
+          "roi": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "threshold": 0.8,
+          "note": "RyouToppaAssets.I_RYOU_TOPPA，roi 以任务 assets 为准"
+        }
+      ]
+    },
+    {
+      "id": "kekkai_toppa->realm_raid",
+      "from": "page_kekkai_toppa",
+      "to": "page_realm_raid",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_ryoutoppa_goto_realmraid.png",
+          "roi": [
+            1201,
+            234,
+            62,
+            105
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "realm_raid->shikigami_records",
+      "from": "page_realm_raid",
+      "to": "page_shikigami_records",
+      "confidence": 0.7,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_realm_raid_goto_shikigami_records.png",
+          "roi": [
+            1166,
+            520,
+            112,
+            198
+          ],
+          "roi_front": [
+            1208,
+            610,
+            45,
+            44
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "guild->shirin",
+      "from": "page_guild",
+      "to": "page_shirin",
+      "confidence": 0.8,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/page/page_guild_to_shrin.png",
+          "roi": [
+            840,
+            602,
+            302,
+            113
+          ],
+          "roi_front": [
+            877,
+            629,
+            49,
+            53
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "close_popup_ad_red",
+      "from": "*",
+      "to": "close_popup",
+      "confidence": 0.85,
+      "source": "manual",
+      "last_verified": "2026-12-04",
+      "note": "通用关弹窗（商店红叉/登录弹窗）",
+      "actions": [
+        {
+          "type": "template",
+          "file": "./tasks/GameUi/additional/additional_ad_close_red.png",
+          "roi": [
+            953,
+            91,
+            215,
+            121
+          ],
+          "roi_front": [
+            993,
+            130,
+            33,
+            36
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GlobalGame/ui/ui_ui_back_red.png",
+          "roi": [
+            0,
+            0,
+            120,
+            100
+          ],
+          "threshold": 0.8
+        },
+        {
+          "type": "template",
+          "file": "./tasks/GlobalGame/ui/ui_ui_back_circle.png",
+          "roi": [
+            0,
+            0,
+            120,
+            100
+          ],
+          "threshold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "main->mailbox",
+      "from": "page_main",
+      "to": "page_mailbox",
+      "confidence": 0.3,
+      "source": "unverified",
+      "last_verified": null,
+      "note": "庭院邮箱入口坐标未入库，待探索验证；可先用 OCR 关键字「邮」扫描",
+      "actions": [
+        {
+          "type": "ocr",
+          "keyword": "邮",
+          "roi": null
+        }
+      ]
+    },
+    {
+      "id": "main->guild_affairs",
+      "from": "page_main",
+      "to": "page_guild_affairs",
+      "confidence": 0.3,
+      "source": "unverified",
+      "last_verified": null,
+      "note": "庭院事务入口坐标未入库，待探索验证",
+      "actions": [
+        {
+          "type": "ocr",
+          "keyword": "事",
+          "roi": null
+        }
+      ]
+    },
+    {
+      "id": "shikigami_records_paging",
+      "from": "page_shikigami_records",
+      "to": "page_shikigami_records",
+      "confidence": 0.3,
+      "source": "unverified",
+      "last_verified": null,
+      "note": "式神录内翻页滑动参数未入库，待探索验证（建议 swipe: [1100,500]->[200,500], duration 0.5s 后校准）",
+      "actions": [
+        {
+          "type": "swipe",
+          "from_xy": [
+            1100,
+            500
+          ],
+          "to_xy": [
+            200,
+            500
+          ],
+          "duration_ms": 500
+        }
+      ]
+    }
+  ]
+}

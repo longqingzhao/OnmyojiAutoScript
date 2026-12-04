@@ -1,0 +1,702 @@
+{
+  "天照": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体输出，全队增伤光环，版本之子",
+    "confidence": 0.9,
+    "source": "builtin"
+  },
+  "祸津神": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": [
+        "aoe_output"
+      ]
+    },
+    "notes": "单体/反击输出，靠被击触发",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "炼狱茨木童子": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": []
+    },
+    "notes": "单体爆发，斩杀收割",
+    "confidence": 0.9,
+    "source": "builtin"
+  },
+  "孔雀明王": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体法术输出",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "帝释天": {
+    "roles": {
+      "primary": "support_buff",
+      "secondary": [
+        "pull_bar"
+      ]
+    },
+    "notes": "辅助增伤，可当半拉条",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "铃鹿御前": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体输出",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "缘结神": {
+    "roles": {
+      "primary": "pull_bar",
+      "secondary": [
+        "fire"
+      ]
+    },
+    "notes": "拉条+供火双修",
+    "confidence": 0.85,
+    "source": "builtin"
+  },
+  "纺愿缘结神": {
+    "roles": {
+      "primary": "pull_bar",
+      "secondary": [
+        "fire",
+        "heal"
+      ]
+    },
+    "notes": "SP缘结神，拉条+治疗",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "云外镜": {
+    "roles": {
+      "primary": "shield",
+      "secondary": [
+        "cleanse"
+      ]
+    },
+    "notes": "群体盾+驱散",
+    "confidence": 0.85,
+    "source": "builtin"
+  },
+  "阿修罗": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": [
+        "single_output"
+      ]
+    },
+    "notes": "群伤+追击单体",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "玉藻前": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": [
+        "aoe_output"
+      ]
+    },
+    "notes": "单体狐火，可打群体",
+    "confidence": 0.75,
+    "source": "builtin"
+  },
+  "八岐大蛇": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": [
+        "single_output"
+      ]
+    },
+    "notes": "SP大蛇，双形态输出",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "夜溟彼岸花": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": [
+        "control"
+      ]
+    },
+    "notes": "群伤+沉睡控制",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "彼岸花": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": [
+        "control"
+      ]
+    },
+    "notes": "群伤+睡眠",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "浮世青行灯": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "SP灯，群体输出",
+    "confidence": 0.75,
+    "source": "builtin"
+  },
+  "青行灯": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体输出",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "泷夜叉姬": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": [
+        "single_output"
+      ]
+    },
+    "notes": "群/单双模式",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "麓铭大岳丸": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "SP大岳丸，群体",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "心狩鬼女红叶": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体输出",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "蟹姬": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体输出",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "鬼使黑": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体+召唤",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "清姬": {
+    "roles": {
+      "primary": "control",
+      "secondary": [
+        "aoe_output"
+      ]
+    },
+    "notes": "毒系群伤+控制",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "须佐之男": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": [
+        "aoe_output"
+      ]
+    },
+    "notes": "输出",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "茨木童子": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": []
+    },
+    "notes": "单体爆发老牌",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "吸血姬": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": []
+    },
+    "notes": "单体+吸血",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "山风": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": []
+    },
+    "notes": "单体刺客",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "海忍": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": []
+    },
+    "notes": "单体反击",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "入内雀": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": []
+    },
+    "notes": "单体",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "化鲸": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": []
+    },
+    "notes": "单体+灼烧",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "迦楼罗": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "群体",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "阎魔": {
+    "roles": {
+      "primary": "control",
+      "secondary": [
+        "single_output"
+      ]
+    },
+    "notes": "控制+输出",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "言灵": {
+    "roles": {
+      "primary": "control",
+      "secondary": []
+    },
+    "notes": "控制系",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "鬼金羊": {
+    "roles": {
+      "primary": "control",
+      "secondary": []
+    },
+    "notes": "控制",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "御馔津": {
+    "roles": {
+      "primary": "pull_bar",
+      "secondary": [
+        "control"
+      ]
+    },
+    "notes": "拉条+封印",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "山兔": {
+    "roles": {
+      "primary": "pull_bar",
+      "secondary": []
+    },
+    "notes": "经典拉条",
+    "confidence": 0.9,
+    "source": "builtin"
+  },
+  "食发鬼": {
+    "roles": {
+      "primary": "pull_bar",
+      "secondary": []
+    },
+    "notes": "拉条/推条",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "妖琴师": {
+    "roles": {
+      "primary": "pull_bar",
+      "secondary": [
+        "control"
+      ]
+    },
+    "notes": "拉条+控制",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "流光追月神": {
+    "roles": {
+      "primary": "pull_bar",
+      "secondary": [
+        "fire"
+      ]
+    },
+    "notes": "SP追月，拉条+打火",
+    "confidence": 0.75,
+    "source": "builtin"
+  },
+  "座敷童子": {
+    "roles": {
+      "primary": "fire",
+      "secondary": []
+    },
+    "notes": "经典打火机",
+    "confidence": 0.9,
+    "source": "builtin"
+  },
+  "福悦座敷童子": {
+    "roles": {
+      "primary": "fire",
+      "secondary": []
+    },
+    "notes": "打火机",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "辉夜姬": {
+    "roles": {
+      "primary": "fire",
+      "secondary": [
+        "heal"
+      ]
+    },
+    "notes": "打火+奶",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "因幡辉夜姬": {
+    "roles": {
+      "primary": "fire",
+      "secondary": [
+        "shield"
+      ]
+    },
+    "notes": "SP辉夜，打火+盾",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "天井下": {
+    "roles": {
+      "primary": "fire",
+      "secondary": [
+        "shield"
+      ]
+    },
+    "notes": "打火+减伤",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "日和坊": {
+    "roles": {
+      "primary": "heal",
+      "secondary": [
+        "cleanse"
+      ]
+    },
+    "notes": "治疗+驱散",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "桃花妖": {
+    "roles": {
+      "primary": "heal",
+      "secondary": []
+    },
+    "notes": "治疗",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "蜜桃": {
+    "roles": {
+      "primary": "heal",
+      "secondary": []
+    },
+    "notes": "治疗",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "萤草": {
+    "roles": {
+      "primary": "heal",
+      "secondary": [
+        "aoe_output"
+      ]
+    },
+    "notes": "奶+群伤",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "渺念萤草": {
+    "roles": {
+      "primary": "heal",
+      "secondary": [
+        "aoe_output"
+      ]
+    },
+    "notes": "SP萤草，治疗",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "绘世花鸟卷": {
+    "roles": {
+      "primary": "heal",
+      "secondary": [
+        "shield"
+      ]
+    },
+    "notes": "SP花鸟卷，治疗+减伤",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "白藏主": {
+    "roles": {
+      "primary": "shield",
+      "secondary": [
+        "cleanse"
+      ]
+    },
+    "notes": "群体盾+驱散",
+    "confidence": 0.8,
+    "source": "builtin"
+  },
+  "蝉冰雪女": {
+    "roles": {
+      "primary": "shield",
+      "secondary": [
+        "control"
+      ]
+    },
+    "notes": "盾+冰冻",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "雪御前": {
+    "roles": {
+      "primary": "shield",
+      "secondary": [
+        "control"
+      ]
+    },
+    "notes": "盾/冰系",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "万年竹": {
+    "roles": {
+      "primary": "shield",
+      "secondary": []
+    },
+    "notes": "减伤竹",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "目连": {
+    "roles": {
+      "primary": "cleanse",
+      "secondary": [
+        "heal"
+      ]
+    },
+    "notes": "驱散",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "鸦天狗": {
+    "roles": {
+      "primary": "cleanse",
+      "secondary": [
+        "pull_bar"
+      ]
+    },
+    "notes": "驱散+拉条",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "雪女": {
+    "roles": {
+      "primary": "control",
+      "secondary": []
+    },
+    "notes": "冰冻控制",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "面灵气": {
+    "roles": {
+      "primary": "support_buff",
+      "secondary": [
+        "shield"
+      ]
+    },
+    "notes": "辅助",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "启荒": {
+    "roles": {
+      "primary": "support_buff",
+      "secondary": []
+    },
+    "notes": "辅助",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "星熊童子": {
+    "roles": {
+      "primary": "control",
+      "secondary": [
+        "shield"
+      ]
+    },
+    "notes": "控制/守护",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "三尾狐": {
+    "roles": {
+      "primary": "control",
+      "secondary": []
+    },
+    "notes": "实测带控制",
+    "confidence": 0.5,
+    "source": "learned"
+  },
+  "铁鼠": {
+    "roles": {
+      "primary": "support_buff",
+      "secondary": []
+    },
+    "notes": "金币加成辅助",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "丑时之女": {
+    "roles": {
+      "primary": "support_buff",
+      "secondary": []
+    },
+    "notes": "草人增伤辅助",
+    "confidence": 0.7,
+    "source": "builtin"
+  },
+  "童男": {
+    "roles": {
+      "primary": "shield",
+      "secondary": []
+    },
+    "notes": "复活/保护",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "反伤": {
+    "roles": {
+      "primary": "single_output",
+      "secondary": [
+        "shield"
+      ]
+    },
+    "notes": "反伤流",
+    "confidence": 0.4,
+    "source": "builtin"
+  },
+  "晓浪流": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "浪客群伤",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "晓浪荒": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "浪客群伤",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "遗浓雾月": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": []
+    },
+    "notes": "雾月群伤",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "炭治郎": {
+    "roles": {
+      "primary": "aoe_output",
+      "secondary": [
+        "single_output"
+      ]
+    },
+    "notes": "联动角色，群/单",
+    "confidence": 0.6,
+    "source": "builtin"
+  },
+  "那那罗": {
+    "roles": {
+      "primary": "support_buff",
+      "secondary": []
+    },
+    "notes": "联动辅助",
+    "confidence": 0.5,
+    "source": "builtin"
+  },
+  "奉为达摩": {
+    "roles": {
+      "primary": "unknown",
+      "secondary": []
+    },
+    "notes": "素材达摩，不建议上场",
+    "confidence": 0.9,
+    "source": "builtin"
+  },
+  "御魂系未知占位": {
+    "_skip": true
+  }
+}

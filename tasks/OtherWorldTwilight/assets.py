@@ -12,7 +12,7 @@ class OtherWorldTwilightAssets:
 
 	# Image Rule Assets
 	# 逢魔之时前往彼世逢魔标志 
-	I_DE_TO_OTHER_WORLD = RuleImage(roi_front=(485,130,84,94), roi_back=(416,82,228,225), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_de_to_other_world.png")
+	I_DE_TO_OTHER_WORLD = RuleImage(roi_front=(1130,558,96,98), roi_back=(1000,450,280,270), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_de_to_other_world.png")
 	# 挑战标志 
 	I_OWT_FIRE = RuleImage(roi_front=(1142,603,82,74), roi_back=(1088,561,181,159), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_owt_fire.png")
 	# 组队标志 

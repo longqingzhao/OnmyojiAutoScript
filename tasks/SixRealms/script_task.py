@@ -31,6 +31,11 @@ class ScriptTask(GameUi, SwitchSoul, MoonSea):
         return self.config.model.six_realms
 
     def run(self):
+        try:
+            from tasks.GameUi import hotfix_assets as _hotfix
+            _hotfix.apply_gameui_hotfix()
+        except Exception as _e:
+            logger.warning(f'apply gameui hotfix failed: {_e}')
         if self._config.switch_soul_config.enable:
             self.goto_page(page_shikigami_records)
             self.run_switch_soul(self._config.switch_soul_config.switch_group_team)

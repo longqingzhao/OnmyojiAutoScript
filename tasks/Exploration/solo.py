@@ -11,6 +11,7 @@ from module.base.timer import Timer
 from tasks.Component.GeneralInvite.config_invite import InviteConfig, InviteNumber, FindMode
 from tasks.Exploration.base import BaseExploration, UpType, Scene
 from tasks.Exploration.config import ChooseRarity, AutoRotate, UserStatus
+from tasks.GlobalGame.assets import GlobalGameAssets
 
 
 class SoloExploration(BaseExploration):
@@ -192,7 +193,13 @@ class SoloExploration(BaseExploration):
             elif scene == Scene.BATTLE_PREPARE or scene == Scene.BATTLE_FIGHTING:
                 self.check_take_over_battle(is_screenshot=False, config=self._config.general_battle_config)
             elif scene == Scene.UNKNOWN:
-                continue
+                # hotfix 2026-12-03: 未知页面(如式神录)兜底，点返回/随机点击，避免卡死 GameStuckError
+                if (self.appear_then_click(GlobalGameAssets.I_UI_BACK_YELLOW, interval=3)
+                        or self.appear_then_click(GlobalGameAssets.I_UI_BACK_CIRCLE, interval=3)
+                        or self.appear_then_click(GlobalGameAssets.I_UI_BACK_RED, interval=3)):
+                    continue
+                if self.click(self.C_SAFE_RANDOM, interval=3):
+                    continue
 
     def run_leader(self):
         logger.hr('leader')
@@ -311,7 +318,13 @@ class SoloExploration(BaseExploration):
             elif scene == Scene.BATTLE_PREPARE or scene == Scene.BATTLE_FIGHTING:
                 self.check_take_over_battle(is_screenshot=False, config=self._config.general_battle_config)
             elif scene == Scene.UNKNOWN:
-                continue
+                # hotfix 2026-12-03: 未知页面(如式神录)兜底，点返回/随机点击，避免卡死 GameStuckError
+                if (self.appear_then_click(GlobalGameAssets.I_UI_BACK_YELLOW, interval=3)
+                        or self.appear_then_click(GlobalGameAssets.I_UI_BACK_CIRCLE, interval=3)
+                        or self.appear_then_click(GlobalGameAssets.I_UI_BACK_RED, interval=3)):
+                    continue
+                if self.click(self.C_SAFE_RANDOM, interval=3):
+                    continue
 
     def run_member(self):
         logger.hr('member')
@@ -367,7 +380,13 @@ class SoloExploration(BaseExploration):
                 logger.info('[run_member] Handling scene: BATTLE')
                 self.check_take_over_battle(is_screenshot=False, config=self._config.general_battle_config)
             elif scene == Scene.UNKNOWN:
-                continue
+                # hotfix 2026-12-03: 未知页面(如式神录)兜底，点返回/随机点击，避免卡死 GameStuckError
+                if (self.appear_then_click(GlobalGameAssets.I_UI_BACK_YELLOW, interval=3)
+                        or self.appear_then_click(GlobalGameAssets.I_UI_BACK_CIRCLE, interval=3)
+                        or self.appear_then_click(GlobalGameAssets.I_UI_BACK_RED, interval=3)):
+                    continue
+                if self.click(self.C_SAFE_RANDOM, interval=3):
+                    continue
 
     def invite_friend(self, name: str = None, find_mode: FindMode = FindMode.AUTO_FIND) -> bool:
         logger.info('Click add to invite friend')

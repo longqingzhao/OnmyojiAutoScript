@@ -1,0 +1,1338 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "routes": [
+    {
+      "id": "route::page_main->page_shikigami_records::20261204",
+      "from": "page_main",
+      "to": "page_shikigami_records",
+      "steps": [
+        {
+          "type": "tap",
+          "xy": [
+            1131,
+            668
+          ],
+          "wait": 3.0,
+          "check": true
+        }
+      ],
+      "fast_path": false,
+      "ok_streak": 2,
+      "created": "2026-12-04",
+      "last_updated": "2026-12-04",
+      "exec_times_ms": [
+        9415,
+        8000,
+        6000
+      ],
+      "avg_exec_time_ms": 7805.0,
+      "min_exec_time_ms": 6000
+    },
+    {
+      "id": "route::records::纺愿缘结神->member::纺愿缘结神::20261204",
+      "from": "records::纺愿缘结神",
+      "to": "member::纺愿缘结神",
+      "steps": [
+        {
+          "type": "tap",
+          "xy": [
+            1130,
+            630
+          ],
+          "wait": 3.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            380,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            708,
+            315
+          ],
+          "wait": 1.5,
+          "check": true,
+          "select_team": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            295,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            830,
+            600
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "ime_keys",
+          "keys": {
+            "2": [
+              890,
+              277
+            ],
+            "3": [
+              988,
+              276
+            ],
+            "4": [
+              794,
+              363
+            ],
+            "5": [
+              890,
+              363
+            ],
+            "6": [
+              987,
+              363
+            ],
+            "7": [
+              794,
+              450
+            ],
+            "8": [
+              891,
+              450
+            ],
+            "9": [
+              987,
+              450
+            ]
+          },
+          "pinyin": "fangyuanyuanjieshen"
+        },
+        {
+          "type": "tap",
+          "xy": [
+            988,
+            276
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            277
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            277
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            277
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            988,
+            276
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            988,
+            276
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "ime_candidate",
+          "xy": [
+            750,
+            174
+          ]
+        },
+        {
+          "type": "tap",
+          "xy": [
+            750,
+            174
+          ],
+          "wait": 1.2
+        },
+        {
+          "type": "tap",
+          "xy": [
+            1076,
+            489
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            743,
+            74
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            117,
+            240
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            40,
+            20
+          ],
+          "wait": 2.0
+        }
+      ],
+      "fast_path": false,
+      "ok_streak": 2,
+      "created": "2026-12-04",
+      "last_updated": "2026-12-04",
+      "exec_times_ms": [
+        85657,
+        91192,
+        91192,
+        75144
+      ],
+      "avg_exec_time_ms": 85796.2,
+      "min_exec_time_ms": 75144
+    },
+    {
+      "id": "route::records::天照->member::天照::20261204",
+      "from": "records::天照",
+      "to": "member::天照",
+      "steps": [
+        {
+          "type": "tap",
+          "xy": [
+            1130,
+            630
+          ],
+          "wait": 3.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            380,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            708,
+            315
+          ],
+          "wait": 1.5,
+          "check": true,
+          "select_team": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            295,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            830,
+            600
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "ime_keys",
+          "keys": {
+            "2": [
+              890,
+              277
+            ],
+            "3": [
+              988,
+              276
+            ],
+            "4": [
+              794,
+              363
+            ],
+            "5": [
+              890,
+              363
+            ],
+            "6": [
+              987,
+              363
+            ],
+            "7": [
+              794,
+              450
+            ],
+            "8": [
+              891,
+              450
+            ],
+            "9": [
+              987,
+              450
+            ]
+          },
+          "pinyin": "tianzhao"
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            277
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            277
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "ime_candidate",
+          "xy": [
+            708,
+            174
+          ]
+        },
+        {
+          "type": "tap",
+          "xy": [
+            708,
+            174
+          ],
+          "wait": 1.2
+        },
+        {
+          "type": "tap",
+          "xy": [
+            1076,
+            489
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            743,
+            74
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            117,
+            240
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            40,
+            20
+          ],
+          "wait": 2.0
+        }
+      ],
+      "fast_path": false,
+      "ok_streak": 2,
+      "created": "2026-12-04",
+      "last_updated": "2026-12-04",
+      "exec_times_ms": [
+        73188,
+        73188,
+        56013
+      ],
+      "avg_exec_time_ms": 67463.0,
+      "min_exec_time_ms": 56013
+    },
+    {
+      "id": "route::records::孔雀明王->member::孔雀明王::20261204",
+      "from": "records::孔雀明王",
+      "to": "member::孔雀明王",
+      "steps": [
+        {
+          "type": "tap",
+          "xy": [
+            1130,
+            630
+          ],
+          "wait": 3.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            380,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            708,
+            315
+          ],
+          "wait": 1.5,
+          "check": true,
+          "select_team": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            295,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            830,
+            600
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "ime_keys",
+          "keys": {
+            "2": [
+              890,
+              277
+            ],
+            "3": [
+              988,
+              276
+            ],
+            "4": [
+              795,
+              363
+            ],
+            "5": [
+              890,
+              363
+            ],
+            "6": [
+              987,
+              363
+            ],
+            "7": [
+              794,
+              450
+            ],
+            "8": [
+              891,
+              450
+            ],
+            "9": [
+              987,
+              450
+            ]
+          },
+          "pinyin": "kongquemingwang"
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            795,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            988,
+            276
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            795,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            795,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            277
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            795,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "ime_candidate",
+          "xy": [
+            736,
+            173
+          ]
+        },
+        {
+          "type": "tap",
+          "xy": [
+            736,
+            173
+          ],
+          "wait": 1.2
+        },
+        {
+          "type": "tap",
+          "xy": [
+            1076,
+            489
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            742,
+            74
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            117,
+            240
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            40,
+            20
+          ],
+          "wait": 2.0
+        }
+      ],
+      "fast_path": false,
+      "ok_streak": 2,
+      "created": "2026-12-04",
+      "last_updated": "2026-12-04",
+      "exec_times_ms": [
+        82644,
+        82644,
+        66068
+      ],
+      "avg_exec_time_ms": 77118.7,
+      "min_exec_time_ms": 66068
+    },
+    {
+      "id": "route::records::福悦座敷童子->member::福悦座敷童子::20261204",
+      "from": "records::福悦座敷童子",
+      "to": "member::福悦座敷童子",
+      "steps": [
+        {
+          "type": "tap",
+          "xy": [
+            1130,
+            630
+          ],
+          "wait": 3.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            380,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            708,
+            315
+          ],
+          "wait": 1.5,
+          "check": true,
+          "select_team": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            295,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            830,
+            600
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "ime_keys",
+          "keys": {
+            "2": [
+              890,
+              277
+            ],
+            "3": [
+              988,
+              276
+            ],
+            "4": [
+              794,
+              363
+            ],
+            "5": [
+              890,
+              363
+            ],
+            "6": [
+              987,
+              363
+            ],
+            "7": [
+              794,
+              450
+            ],
+            "8": [
+              891,
+              450
+            ],
+            "9": [
+              987,
+              450
+            ]
+          },
+          "pinyin": "fuyuezuofutongzi"
+        },
+        {
+          "type": "tap",
+          "xy": [
+            988,
+            276
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            988,
+            276
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            988,
+            276
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "ime_candidate",
+          "xy": [
+            764,
+            174
+          ]
+        },
+        {
+          "type": "tap",
+          "xy": [
+            764,
+            174
+          ],
+          "wait": 1.2
+        },
+        {
+          "type": "tap",
+          "xy": [
+            1076,
+            489
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            742,
+            74
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            117,
+            240
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            40,
+            20
+          ],
+          "wait": 2.0
+        }
+      ],
+      "fast_path": false,
+      "ok_streak": 2,
+      "created": "2026-12-04",
+      "last_updated": "2026-12-04",
+      "exec_times_ms": [
+        84487,
+        84487,
+        69625
+      ],
+      "avg_exec_time_ms": 79533.0,
+      "min_exec_time_ms": 69625
+    },
+    {
+      "id": "route::records::云外镜->member::云外镜::20261204",
+      "from": "records::云外镜",
+      "to": "member::云外镜",
+      "steps": [
+        {
+          "type": "tap",
+          "xy": [
+            1130,
+            630
+          ],
+          "wait": 3.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            380,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            708,
+            315
+          ],
+          "wait": 1.5,
+          "check": true,
+          "select_team": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            295,
+            96
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            830,
+            600
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "ime_keys",
+          "keys": {
+            "2": [
+              890,
+              277
+            ],
+            "3": [
+              988,
+              276
+            ],
+            "4": [
+              794,
+              363
+            ],
+            "5": [
+              890,
+              363
+            ],
+            "6": [
+              987,
+              363
+            ],
+            "7": [
+              794,
+              450
+            ],
+            "8": [
+              891,
+              450
+            ],
+            "9": [
+              987,
+              450
+            ]
+          },
+          "pinyin": "yunwaijing"
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            891,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            450
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            277
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            890,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            987,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "tap",
+          "xy": [
+            794,
+            363
+          ],
+          "wait": 0.5
+        },
+        {
+          "type": "ime_candidate",
+          "xy": [
+            722,
+            173
+          ]
+        },
+        {
+          "type": "tap",
+          "xy": [
+            722,
+            173
+          ],
+          "wait": 1.2
+        },
+        {
+          "type": "tap",
+          "xy": [
+            1076,
+            489
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            743,
+            74
+          ],
+          "wait": 2.0,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            117,
+            240
+          ],
+          "wait": 1.5,
+          "check": true
+        },
+        {
+          "type": "tap",
+          "xy": [
+            40,
+            20
+          ],
+          "wait": 2.0
+        }
+      ],
+      "fast_path": false,
+      "ok_streak": 2,
+      "created": "2026-12-04",
+      "last_updated": "2026-12-04",
+      "exec_times_ms": [
+        77194,
+        77194,
+        58581
+      ],
+      "avg_exec_time_ms": 70989.7,
+      "min_exec_time_ms": 58581
+    }
+  ]
+}

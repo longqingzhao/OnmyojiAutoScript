@@ -25,7 +25,12 @@ class ScriptTask(GameUi, TalismanPassAssets):
             threshold=0.8,
             file="./tasks/TalismanPass/tp/tp_task_tab.png",
         )
-        self.appear_then_click(task_tab)
+        if not self.appear_then_click(task_tab):
+            # 2026-12-03 兜底：皮肤/版本改版导致「任务」竖排签模板失配时，OCR 兜底点击
+            from module.atom.ocr import RuleOcr
+            ocr_tab = RuleOcr(roi=(1160, 280, 120, 180), area=(1160, 280, 120, 180), mode="Full",
+                              method="Default", keyword="任", name="tp_task_tab_ocr")
+            self.ocr_appear_click(ocr_tab)
         con: TalismanConfig = self.config.talisman_pass.talisman
 
         # 收取全部奖励

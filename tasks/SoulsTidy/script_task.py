@@ -5,7 +5,7 @@ from time import sleep
 from datetime import timedelta, datetime, time
 from cached_property import cached_property
 
-from module.exception import TaskEnd
+from module.exception import TaskEnd, GameTooManyClickError
 from module.logger import logger
 from module.base.timer import Timer
 
@@ -37,11 +37,11 @@ class ScriptTask(GameUi, SoulsTidyAssets):
             if self.appear(self.I_ST_GREED) and self.appear(self.I_ST_TIDY):
                 break
 
-            if self.appear_then_click(self.I_ST_REPLACE, interval=1):
+            if self.appear_then_click(self.I_ST_REPLACE, interval=4):
                 continue
-            if self.appear_then_click(self.I_ST_SOULS, interval=1):
+            if self.appear_then_click(self.I_ST_SOULS, interval=4):
                 continue
-            if self.appear_then_click(self.I_ST_SOULS_CLOSE, interval=1):
+            if self.appear_then_click(self.I_ST_SOULS_CLOSE, interval=4):
                 continue
             if self.click(self.C_ST_DETAIL, interval=2):
                 continue
@@ -52,9 +52,35 @@ class ScriptTask(GameUi, SoulsTidyAssets):
     def back_records(self):
         """
         退回到式神录
-        :return:
+        2026-12-04 改版后：贪吃鬼小屋可能仍开着，且立即进食后会弹出吞噬确认框，先清理
         """
-        self.ui_click(self.I_UI_BACK_YELLOW, self.I_CHECK_RECORDS)
+        while 1:
+            self.screenshot()
+            if self.appear_then_click(self.I_UI_CONFIRM, interval=0.5):
+                continue
+            if self.appear_then_click(self.I_ST_GREED_CLOSE, interval=0.7):
+                continue
+            if not (self.appear(self.I_ST_GREED_CLOSE) or self.appear(self.I_ST_GREED_HABIT)):
+                break
+        # 2026-12-04 改版后从御魂页返回可能直接回到庭院（跳过式神录），
+        # 因此：到式神录或庭院都算成功，另加超时与连点保护兜底
+        timeout = Timer(60, 90).start()
+        while 1:
+            self.screenshot()
+            if self.appear(self.I_CHECK_RECORDS):
+                break
+            if self.appear(self.I_CHECK_MAIN) or self.appear(self.I_CHECK_MAIN_REGRESS):
+                logger.info('Back to page_main (skipped records), acceptable')
+                break
+            if timeout.reached():
+                logger.warning('back_records timeout, leave current page as is')
+                break
+            try:
+                if self.click(self.I_UI_BACK_YELLOW, interval=3):
+                    continue
+            except GameTooManyClickError:
+                logger.warning('Back click spammed, leave current page as is')
+                break
 
     def greed_maneki(self):
         """
@@ -84,8 +110,10 @@ class ScriptTask(GameUi, SoulsTidyAssets):
         # 关闭贪吃鬼, 进入奉纳
         while 1:
             self.screenshot()
-            if self.appear(self.I_ST_CAT):
-                # 出现招财猫
+            # 2026-12-04 版本更新：整理灯笼在贪吃鬼小屋弹窗开启时也可见，
+            # 必须同时确认弹窗关闭按钮已消失，才能认定回到了御魂页
+            if self.appear(self.I_ST_TIDY) and not self.appear(self.I_ST_GREED_CLOSE):
+                # 出现整理灯笼且小屋已关闭
                 break
 
             # https://github.com/runhey/OnmyojiAutoScript/issues/662

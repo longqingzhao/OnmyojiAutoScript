@@ -31,7 +31,6 @@ class Screenshot(Adb, DroidCast, Scrcpy, Window, NemuIpc):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        super(Window, self).__init__(*args, **kwargs)
 
     @cached_property
     def screenshot_methods(self):
@@ -209,6 +208,28 @@ class Screenshot(Adb, DroidCast, Scrcpy, Window, NemuIpc):
         Take a screenshot before call.
         """
         if self._screen_size_checked:
+            # 已检查过不代表后续截图仍是 1280x720：真机每次 screencap 都是
+            # 原始竖屏画布，需要每帧重新居中裁剪缩放，否则下游
+            # check_screen_size_sample 会永远失败（静默 continue 死循环）
+            width, height = image_size(self.image)
+            if (width, height) == (1280, 720):
+                return True
+            import cv2
+            if height > width and abs(width / height - 9 / 19.5) < 0.15:
+                strip_h = int(width * 9 / 16)
+                y0 = (height - strip_h) // 2
+                self.image = cv2.resize(
+                    self.image[y0:y0 + strip_h, :], (1280, 720),
+                    interpolation=cv2.INTER_AREA)
+            elif width > height and abs(width / height - 16 / 9) > 0.01:
+                crop_w = int(height * 16 / 9)
+                x0 = (width - crop_w) // 2
+                self.image = cv2.resize(
+                    self.image[:, x0:x0 + crop_w], (1280, 720),
+                    interpolation=cv2.INTER_AREA)
+            else:
+                self.image = cv2.resize(self.image, (1280, 720),
+                                        interpolation=cv2.INTER_AREA)
             return True
 
         orientated = False
@@ -216,6 +237,31 @@ class Screenshot(Adb, DroidCast, Scrcpy, Window, NemuIpc):
             # Check screen size
             width, height = image_size(self.image)
             logger.attr('Screen_size', f'{width}x{height}')
+            # 真机宽屏（如荣耀 2280x1080，wm size 无法影响 screencap）：
+            # 居中裁出 16:9 内容区再缩放到 1280x720，黑边同时被裁掉
+            if (width, height) != (1280, 720) and height > width \
+                    and abs(width / height - 9 / 19.5) < 0.15:
+                # 真机 wm size 1280x720 后 EMUI 的 screencap：竖屏画布(1080x2280)，
+                # 游戏画面为居中的 16:9 横条 —— 居中裁出横条再放大到 1280x720，
+                # 与 override 后的 input tap 坐标空间(1280x720)一一对应
+                import cv2
+                strip_h = int(width * 9 / 16)
+                y0 = (height - strip_h) // 2
+                self.image = cv2.resize(
+                    self.image[y0:y0 + strip_h, :], (1280, 720),
+                    interpolation=cv2.INTER_AREA)
+                width, height = image_size(self.image)
+                logger.attr('Realdevice resize', f'{width}x{height}')
+            elif (width, height) != (1280, 720) and width > height \
+                    and abs(width / height - 16 / 9) > 0.01:
+                import cv2
+                crop_w = int(height * 16 / 9)
+                x0 = (width - crop_w) // 2
+                self.image = cv2.resize(
+                    self.image[:, x0:x0 + crop_w], (1280, 720),
+                    interpolation=cv2.INTER_AREA)
+                width, height = image_size(self.image)
+                logger.attr('Realdevice resize', f'{width}x{height}')
             if width == 1280 and height == 720:
                 self._screen_size_checked = True
                 return True

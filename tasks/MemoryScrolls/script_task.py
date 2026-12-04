@@ -17,7 +17,13 @@ from tasks.MemoryScrolls.config import ScrollNumber
 
 class ScriptTask(GameUi, MemoryScrollsAssets):
 
-    def run(self):        
+    def run(self):
+        # hotfix: 庭院皮肤轮换，召唤入口边运行时覆盖（模板+OCR 兜底）
+        try:
+            from tasks.GameUi import hotfix_assets as _hotfix
+            _hotfix.apply_gameui_hotfix()
+        except Exception as _e:
+            logger.warning(f'apply gameui hotfix failed: {_e}')
         self.goto_page(page_summon)
         con = self.config.memory_scrolls.memory_scrolls_config
         # 进入绘卷主界面

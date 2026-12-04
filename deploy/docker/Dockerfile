@@ -7,6 +7,8 @@ FROM python:3.10-slim-bookworm
 WORKDIR /app/OnmyojiAutoScript
 
 COPY requirements.txt /tmp/requirements.txt
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 # python:3.10-slim is based on debian:12, apt source from https://developer.aliyun.com/mirror/debian
 RUN echo "\
@@ -21,7 +23,7 @@ deb-src https://mirrors.cloud.tencent.com/debian/ bookworm-backports main non-fr
     "\
 > /etc/apt/sources.list\
  && apt update \
- && apt install -y git adb libgomp1 openssh-client \
+ && apt install -y git adb libgomp1 openssh-client libgl1 libglib2.0-0 libsm6 libxext6 \
  && git config --global --add safe.directory '*' \
  && ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
  && echo 'Asia/Shanghai' > /etc/timezone \
@@ -29,9 +31,9 @@ deb-src https://mirrors.cloud.tencent.com/debian/ bookworm-backports main non-fr
  && pip install -r /tmp/requirements.txt \
  && pip uninstall -y opencv-python\
  && pip uninstall -y opencv-python-headless\
- && pip install opencv-python-headless==4.7.0.72\
+ && pip install --force-reinstall --no-deps opencv-python-headless==4.7.0.72\
  && rm /tmp/requirements.txt \
  && rm -r ~/.cache/pip
 
-CMD python server.py
+CMD ["/entrypoint.sh"]
 #CMD /bin/bash

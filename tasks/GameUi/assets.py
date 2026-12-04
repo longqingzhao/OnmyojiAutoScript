@@ -109,12 +109,20 @@ class GameUiAssets:
 	# Image Rule Assets
 	# 庭院标志 
 	I_CHECK_MAIN = RuleImage(roi_front=(807,108,76,45), roi_back=(49,98,1033,74), threshold=0.95, method="Template matching", file="./tasks/GameUi/page/page_check_main.png")
+	# 庭院标志(回归皮肤庭院, issue: 回归皮肤下默认庭院标志失配导致 page_main 识别失败)
+	I_CHECK_MAIN_REGRESS = RuleImage(roi_front=(1080,590,56,64), roi_back=(1058,568,140,124), threshold=0.75, method="Template matching", file="./tasks/GameUi/page/page_check_main_regress.png")
 	# 庭院卷轴关闭标识 
 	I_MAIN_SCROLL_CLOSE = RuleImage(roi_front=(1181,634,28,39), roi_back=(1162,595,77,112), threshold=0.8, method="Template matching", file="./tasks/GameUi/page/page_main_scroll_close.png")
 	# 庭院探索标志 
-	I_MAIN_GOTO_EXPLORATION = RuleImage(roi_front=(493,116,45,75), roi_back=(243,100,933,211), threshold=0.8, method="Template matching", file="./tasks/GameUi/page/page_main_goto_exploration.png")
-	# 庭院町中标志 
-	I_MAIN_GOTO_TOWN = RuleImage(roi_front=(706,249,61,57), roi_back=(200,120,951,298), threshold=0.6, method="Template matching", file="./tasks/GameUi/page/page_main_goto_town.png")
+	I_MAIN_GOTO_EXPLORATION = RuleImage(roi_front=(232,100,56,92), roi_back=(100,58,700,330), threshold=0.75, method="Template matching", file="./tasks/GameUi/page/page_main_goto_exploration.png")
+	# 庭院探索标志(夜樱皮肤庭院, 探索灯笼 ~(652,105); 灯笼摇摆动画, 阈值放宽 0.7)
+	I_MAIN_GOTO_EXPLORATION_REGRESS = RuleImage(roi_front=(652,105,56,85), roi_back=(100,58,700,330), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_main_goto_exploration_night.png")
+	# 庭院探索标志(回归皮肤庭院·枫叶日间皮肤, 探索灯笼位于顶部中间)
+	I_MAIN_GOTO_EXPLORATION_REGRESS2 = RuleImage(roi_front=(636,103,40,64), roi_back=(400,85,320,170), threshold=0.75, method="Template matching", file="./tasks/GameUi/page/page_main_goto_exploration_regress2.png")
+	# 庭院町中标志
+	I_MAIN_GOTO_TOWN = RuleImage(roi_front=(992,315,60,85), roi_back=(200,120,1000,330), threshold=0.6, method="Template matching", file="./tasks/GameUi/page/page_main_goto_town.png")
+	# 庭院町中标志(回归皮肤庭院)
+	I_MAIN_GOTO_TOWN_REGRESS = RuleImage(roi_front=(1013,330,48,68), roi_back=(960,290,180,160), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_main_goto_town_regress.png")
 	# 庭院前往式神录 
 	I_MAIN_GOTO_SHIKIGAMI_RECORDS = RuleImage(roi_front=(1080,590,56,64), roi_back=(1080,590,120,100), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_main_goto_shikigami_records.png")
 	# 庭院前往阴阳术 
@@ -129,8 +137,10 @@ class GameUiAssets:
 	I_MAIN_GOTO_GUILD = RuleImage(roi_front=(495,590,50,22), roi_back=(495,590,120,100), threshold=0.7, method="Masked template matching", file="./tasks/GameUi/page/page_main_goto_guild.png")
 	# 庭院前往组队 
 	I_MAIN_GOTO_TEAM = RuleImage(roi_front=(395,590,38,48), roi_back=(395,590,120,100), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_main_goto_team.png")
-	# 庭院前往图鉴 
+	# 庭院前往图鉴
 	I_MAIN_GOTO_COLLECTION = RuleImage(roi_front=(70,590,36,41), roi_back=(70,590,120,100), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_main_goto_collection.png")
+	# 庭院前往图鉴(回归皮肤庭院)
+	I_MAIN_GOTO_COLLECTION_REGRESS = RuleImage(roi_front=(82,598,66,80), roi_back=(60,580,140,120), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_main_goto_collection_regress.png")
 	# 庭院前往珍旅居 
 	I_MAIN_GOTO_TRAVEL = RuleImage(roi_front=(170,590,64,61), roi_back=(170,590,120,100), threshold=0.8, method="Template matching", file="./tasks/GameUi/page/page_main_goto_travel.png")
 	# 珍旅居页面标志 
@@ -181,7 +191,7 @@ class GameUiAssets:
 	# description 
 	I_TOWN_GOTO_DUEL = RuleImage(roi_front=(756,142,48,68), roi_back=(357,126,657,100), threshold=0.8, method="Template matching", file="./tasks/GameUi/page/page_town_goto_duel.png")
 	# description 
-	I_TOWN_GOTO_DEMON_ENCOUNTER = RuleImage(roi_front=(617,135,51,75), roi_back=(232,121,873,100), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_town_goto_demon_encounter.png")
+	I_TOWN_GOTO_DEMON_ENCOUNTER = RuleImage(roi_front=(748,105,52,95), roi_back=(232,80,880,180), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_town_goto_demon_encounter.png")
 	# description 
 	I_TOWN_GOTO_HUNT = RuleImage(roi_front=(475,138,46,69), roi_back=(275,122,520,100), threshold=0.7, method="Template matching", file="./tasks/GameUi/page/page_town_goto_hunt.png")
 	# 协同对弈 

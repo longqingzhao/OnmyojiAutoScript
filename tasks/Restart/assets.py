@@ -108,6 +108,8 @@ class RestartAssets:
 	I_LOGIN_8 = RuleImage(roi_front=(178,572,53,60), roi_back=(1,547,241,105), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_8.png")
 	# Login server selection screen with the 16+ age rating icon
 	I_LOGIN_16 = RuleImage(roi_front=(8,558,64,80), roi_back=(1,547,241,105), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_16.png")
+	# Login server selection screen with the tight 16+ white badge (2026-12 recrop from real device, match=1.000)
+	I_LOGIN_16B = RuleImage(roi_front=(172,578,41,24), roi_back=(1,547,241,105), threshold=0.85, method="Template matching", file="./tasks/Restart/login/login_login_16b.png")
 	# 指定角色进入游戏,默认第一个 
 	I_LOGIN_SPECIFIC_SERVE = RuleImage(roi_front=(0,0,120,120), roi_back=(0,0,120,120), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_specific_serve.png")
 	# 下载插画 
@@ -134,9 +136,9 @@ class RestartAssets:
 	# 正在连接服务器 
 	O_LOGIN_NETWORK = RuleOcr(roi=(534,649,189,39), area=(210,492,100,100), mode="Single", method="Default", keyword="正在连接服务器", name="login_network")
 	# Ocr-description 
-	O_LOGIN_ENTER_GAME = RuleOcr(roi=(589,544,101,107), area=(558,574,154,49), mode="Single", method="Default", keyword="进入", name="login_enter_game")
+	O_LOGIN_ENTER_GAME = RuleOcr(roi=(545,570,190,50), area=(545,570,190,50), mode="Single", method="Default", keyword="进入", name="login_enter_game")
 	# 兼容原先的进入游戏 
-	O_LOGIN_ENTER_GAME_ORIGIN = RuleOcr(roi=(550,567,176,56), area=(558,574,154,49), mode="Single", method="Default", keyword="进入游戏", name="login_enter_game_origin")
+	O_LOGIN_ENTER_GAME_ORIGIN = RuleOcr(roi=(545,570,190,50), area=(545,570,190,50), mode="Single", method="Default", keyword="进入游戏", name="login_enter_game_origin")
 	# 点击屏幕跳过 
 	O_LOGIN_SKIP_1 = RuleOcr(roi=(1046,35,130,37), area=(1046,35,130,37), mode="Single", method="Default", keyword="点击屏幕跳过", name="login_skip_1")
 	# 登录指定角色，默认第一个 

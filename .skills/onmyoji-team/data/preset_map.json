@@ -1,0 +1,12 @@
+{
+  "orochi": {
+    "group": "日常",
+    "group_index": 1,
+    "team": "队伍2",
+    "slot": 2,
+    "lineup": ["纺愿缘结神", "天照", "孔雀明王", "福悦座敷童子", "云外镜"],
+    "backup_team": "队伍3",
+    "updated": "2026-12-04",
+    "note": "OAS general_battle_config: preset_enable=true, preset_group=1, preset_team=2。队伍1 含历史误入队员（闲置勿用）。"
+  }
+}

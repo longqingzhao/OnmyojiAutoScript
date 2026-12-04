@@ -163,7 +163,7 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 self.device.click(x=106, y=535)
                 
             # Accept either age-rating badge used by the login screen.
-            if not (self.appear(self.I_LOGIN_8) or self.appear(self.I_LOGIN_16)):
+            if not (self.appear(self.I_LOGIN_8) or self.appear(self.I_LOGIN_16) or self.appear(self.I_LOGIN_16B)):
                 continue
             
             # 登录体验服时，点击“进入游戏”速度过快，可能会出现体验服的弹窗
@@ -330,14 +330,10 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
             if not self.appear(self.I_READ_ALL_MAIL):
                 return False
         logger.info('Harvest mail')
-        open_mail_timer = Timer(15).start()
         while 1:
             self.screenshot()
             if self.appear(self.I_READ_ALL_MAIL):
                 break
-            if open_mail_timer.reached():
-                logger.warning('Harvest mail page did not open within 15 seconds, skip mail harvest')
-                return False
             if self.appear_then_click_multi_scale(self.I_HARVEST_MAIL, interval=1.5, scale_range=(0.8, 1.1)):
                 continue
             if self.appear_then_click(self.I_HARVEST_MAIL_COPY, interval=1.5):
@@ -361,11 +357,16 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
         return True
     
     def harvest_courtyard_affairs(self) -> bool:
-        if not self.ui_click_multi_scale(self.I_NOTE, self.I_PAGE, timeout=3, scale_range=(0.8, 1.2)):
+        if not self.ui_click_multi_scale(self.I_NOTE, self.I_PAGE, timeout=8, scale_range=(0.8, 1.2)):
             logger.warning('courtyard affairs timeout!')
             return False
         count_success = 0
+        daily_clicks = 0
+        affairs_timer = Timer(90).start()
         while 1:
+            if affairs_timer.reached():
+                logger.warning('courtyard affairs loop timeout, bail out')
+                break
             self.screenshot()
             if self.appear(self.I_NO_TASKS):
                 logger.info('courtyard affairs completed！')
@@ -384,7 +385,9 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
             if self.appear_then_click(self.I_CONFIRM, interval=1):
                 continue
 
-            if self.appear_then_click(self.I_DAILY, interval=1):
+            # 日常 tab：新UI下切换后 tab 仍然可见，限制点击次数避免死循环
+            if daily_clicks < 3 and self.appear_then_click(self.I_DAILY, interval=1):
+                daily_clicks += 1
                 continue
             # 领取成功： 太傻逼了收取结界奖励游戏里面居然没有加上限制
             if self.appear_then_click(self.I_SUCCESS_CLAIMED, interval=1):

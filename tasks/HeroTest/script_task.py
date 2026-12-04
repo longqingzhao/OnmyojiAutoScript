@@ -26,6 +26,11 @@ class ScriptTask(GameUi, GeneralBattle, HeroTestAssets, SwitchSoul):
     success: bool = True
 
     def run(self) -> None:
+        try:
+            from tasks.GameUi import hotfix_assets as _hotfix
+            _hotfix.apply_gameui_hotfix()
+        except Exception as _e:
+            logger.warning(f'apply gameui hotfix failed: {_e}')
         self.conf = self.config.hero_test
         self.limit_time: timedelta = self.conf.herotest.limit_time
         if isinstance(self.limit_time, time):

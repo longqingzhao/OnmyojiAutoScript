@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "description": "自学习存储：运行时新发现的导航边/坐标/模板候选。约定：hits>=3 且 misses==0 且 confidence>=0.7 → 可毕业进 nav_graph.json；同一 edge 连续 miss 2 次 → 降级或删除。",
+  "edges": [
+    {
+      "id": "learned::page_main->page_exploration::20261204",
+      "from": "page_main",
+      "to": "page_exploration",
+      "actions": [
+        {
+          "type": "template",
+          "roi": [
+            100,
+            58,
+            800,
+            380
+          ],
+          "file": "./tasks/GameUi/page/page_main_goto_exploration_snow.png"
+        },
+        {
+          "type": "template",
+          "roi": [
+            100,
+            58,
+            800,
+            380
+          ],
+          "file": "./tasks/GameUi/page/page_main_goto_exploration_night.png"
+        }
+      ],
+      "confidence": 0.4,
+      "source": "learned",
+      "last_verified": "2026-12-04",
+      "hits": 4,
+      "misses": 0
+    },
+    {
+      "id": "learned::page_main->page_shikigami_records::20261204",
+      "from": "page_main",
+      "to": "page_shikigami_records",
+      "actions": [
+        {
+          "type": "coords",
+          "xy": [
+            1130,
+            630
+          ]
+        },
+        {
+          "type": "ocr",
+          "keyword": "式神录",
+          "roi": [
+            1000,
+            580,
+            260,
+            110
+          ]
+        }
+      ],
+      "confidence": 0.4,
+      "source": "learned",
+      "last_verified": "2026-12-04",
+      "hits": 2,
+      "misses": 0,
+      "exec_times_ms": [
+        9415
+      ],
+      "avg_exec_time_ms": 9415.0,
+      "min_exec_time_ms": 9415
+    },
+    {
+      "id": "learned::page_shikigami_records->page_preset::20261204",
+      "from": "page_shikigami_records",
+      "to": "page_preset",
+      "actions": [
+        {
+          "type": "ocr",
+          "keyword": "预设",
+          "roi": [
+            300,
+            70,
+            180,
+            50
+          ]
+        }
+      ],
+      "confidence": 0.5,
+      "source": "learned",
+      "last_verified": "2026-12-04",
+      "hits": 2,
+      "misses": 0,
+      "exec_times_ms": [
+        7354,
+        7354
+      ],
+      "avg_exec_time_ms": 7354.0,
+      "min_exec_time_ms": 7354
+    }
+  ]
+}

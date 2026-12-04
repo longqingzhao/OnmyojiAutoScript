@@ -1,0 +1,56 @@
+{
+  "orochi": {
+    "751bd82ae2": {
+      "lineup": [
+        "阿修罗",
+        "SP大蛇",
+        "辉夜姬",
+        "追月神",
+        "山兔",
+        "座敷童子"
+      ],
+      "wins": 0,
+      "losses": 2,
+      "sum_duration": 66.6,
+      "battles": 2,
+      "ema_score": 0.245,
+      "last_seen": "2026-12-04T13:41:41"
+    }
+  },
+  "sougenbi": {
+    "751bd82ae2": {
+      "lineup": [
+        "阿修罗",
+        "SP大蛇",
+        "辉夜姬",
+        "追月神",
+        "山兔",
+        "座敷童子"
+      ],
+      "wins": 2,
+      "losses": 0,
+      "sum_duration": 386.0,
+      "battles": 2,
+      "ema_score": 0.755,
+      "last_seen": "2026-12-04T13:41:41"
+    }
+  },
+  "fallen_sun": {
+    "751bd82ae2": {
+      "lineup": [
+        "阿修罗",
+        "SP大蛇",
+        "辉夜姬",
+        "追月神",
+        "山兔",
+        "座敷童子"
+      ],
+      "wins": 0,
+      "losses": 2,
+      "sum_duration": 369.8,
+      "battles": 2,
+      "ema_score": 0.245,
+      "last_seen": "2026-12-04T13:41:41"
+    }
+  }
+}

@@ -16,7 +16,9 @@ if IS_WINDOWS:
     from module.device.desktop_device import DesktopDevice
 else:
     class DesktopDevice:
-        pass
+        def app_lost_login(self) -> bool:
+            # 桌面客户端模式仅限 Windows；Linux/模拟器恒为未掉登录
+            return False
 from module.device.platform2 import Platform
 from module.device.screenshot import Screenshot
 from module.exception import (GameNotRunningError,

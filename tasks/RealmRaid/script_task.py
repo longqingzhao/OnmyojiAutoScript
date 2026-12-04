@@ -26,6 +26,12 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
     medal_grid: ImageGrid = None
 
     def run(self):
+        # hotfix: 庭院皮肤轮换，探索入口边运行时覆盖（模板+OCR 兜底）
+        try:
+            from tasks.GameUi import hotfix_assets as _hotfix
+            _hotfix.apply_gameui_hotfix()
+        except Exception as _e:
+            logger.warning(f'apply gameui hotfix failed: {_e}')
         self.run_2()
 
     def is_ticket(self) -> bool:

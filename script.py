@@ -679,10 +679,10 @@ class Script:
             task = self.get_next_task()
             # Skip first restart
             if self.is_first_task and task == 'Restart':
-                logger.info('Skip task `Restart` at scheduler start')
-                self.config.task_delay(task='Restart', success=True, server=True)
-                del_cached_property(self, 'config')
-                continue
+                # 真机/无人值守场景：游戏可能停在登录页，首次 Restart 必须执行，
+                # 不能跳过（跳过会导致 idle wait 直到次日 update）
+                logger.info('First task `Restart` will run (unattended mode)')
+                self.is_first_task = False
 
             if self._emulator_down:
                 self.device = Device(self.config)
@@ -760,6 +760,8 @@ class Script:
 
 
 if __name__ == "__main__":
+    import faulthandler, signal as _signal, sys as _sys
+    faulthandler.register(_signal.SIGUSR1, file=_sys.stderr, all_threads=True)
     ensure_ocr_server_started()
     script = Script("oas1")
     script.loop()
