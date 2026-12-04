@@ -276,3 +276,11 @@ oas.bat
 # Per-instance FrogBoss prediction and result history
 data/frog_oas/
 page_shikigami_records::*
+
+# --- 本地敏感/私有数据，永不入库（2026-12-04）---
+account_report*.json
+config/*.rootbak
+log_root_bak/
+.skills/*/data/evidence/
+.skills/onmyoji-state/state/
+log/
