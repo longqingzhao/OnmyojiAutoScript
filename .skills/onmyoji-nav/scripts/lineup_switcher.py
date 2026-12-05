@@ -42,9 +42,13 @@ def main():
     names = a.names or ",".join(get_lineup(a.scenario))
     script = "lineup_fast.py" if a.fast else "lineup_flow.py"
     env = {"OAS_LINEUP": names, "OAS_SLOT": str(a.slot or "")}
+    # 设备互斥约定：外部工具操作设备前必须持 .device.lock（2026-12-05）
+    sys.path.insert(0, str(REPO / "dev_tools"))
+    from device_lock import acquire_or_exit
     print(f"目标阵容: {names}  script={script}")
-    r = subprocess.run([sys.executable, str(HERE / script)] + ([str(a.slot)] if a.fast and a.slot else []),
-                       env={**__import__('os').environ, **env})
+    with acquire_or_exit('lineup_switcher', timeout=10):
+        r = subprocess.run([sys.executable, str(HERE / script)] + ([str(a.slot)] if a.fast and a.slot else []),
+                           env={**__import__('os').environ, **env})
     sys.exit(r.returncode)
 
 

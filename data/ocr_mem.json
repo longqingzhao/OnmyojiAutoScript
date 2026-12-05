@@ -1,0 +1,77 @@
+{
+  "CoV": {
+    "correct": "",
+    "hits": 0,
+    "source": "manual"
+  },
+  "COV": {
+    "correct": "",
+    "hits": 0,
+    "source": "manual"
+  },
+  "cv": {
+    "correct": "",
+    "hits": 0,
+    "source": "manual"
+  },
+  "CV": {
+    "correct": "",
+    "hits": 0,
+    "source": "manual"
+  },
+  "孔准明王": {
+    "correct": "孔雀明王",
+    "hits": 2,
+    "source": "manual"
+  },
+  "御忽般": {
+    "correct": "御馔津",
+    "hits": 2,
+    "source": "manual"
+  },
+  "岐大蛇": {
+    "correct": "八岐大蛇",
+    "hits": 2,
+    "source": "manual"
+  },
+  "夜汉彼岸花": {
+    "correct": "夜溟彼岸花",
+    "hits": 2,
+    "source": "manual"
+  },
+  "速速度": {
+    "correct": "速度",
+    "hits": 0,
+    "source": "manual"
+  },
+  "烟烟之匝": {
+    "correct": "烟烟罗",
+    "hits": 0,
+    "source": "manual"
+  },
+  "雪出魂": {
+    "correct": "雪幽魂",
+    "hits": 1,
+    "source": "auto"
+  },
+  "涅桑之火": {
+    "correct": "涅槃之火",
+    "hits": 1,
+    "source": "auto"
+  },
+  "招财描": {
+    "correct": "招财猫",
+    "hits": 1,
+    "source": "auto"
+  },
+  "探素": {
+    "correct": "探索",
+    "hits": 1,
+    "source": "auto"
+  },
+  "孔崔明王": {
+    "correct": "孔雀明王",
+    "hits": 2,
+    "source": "auto"
+  }
+}

@@ -15,6 +15,15 @@
       "battles": 2,
       "ema_score": 0.245,
       "last_seen": "2026-12-04T13:41:41"
+    },
+    "d41d8cd98f": {
+      "lineup": [],
+      "wins": 0,
+      "losses": 1,
+      "sum_duration": 34.1,
+      "battles": 1,
+      "ema_score": 0.35,
+      "last_seen": "2026-12-05T11:46:04"
     }
   },
   "sougenbi": {
@@ -51,6 +60,17 @@
       "battles": 2,
       "ema_score": 0.245,
       "last_seen": "2026-12-04T13:41:41"
+    }
+  },
+  "unknown:WantedQuests": {
+    "d41d8cd98f": {
+      "lineup": [],
+      "wins": 3,
+      "losses": 0,
+      "sum_duration": 189.1,
+      "battles": 3,
+      "ema_score": 0.829,
+      "last_seen": "2026-12-05T11:46:04"
     }
   }
 }

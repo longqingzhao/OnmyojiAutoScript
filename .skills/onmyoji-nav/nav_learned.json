@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "description": "自学习存储：运行时新发现的导航边/坐标/模板候选。约定：hits>=3 且 misses==0 且 confidence>=0.7 → 可毕业进 nav_graph.json；同一 edge 连续 miss 2 次 → 降级或删除。",
   "edges": [
     {
@@ -27,12 +27,22 @@
             380
           ],
           "file": "./tasks/GameUi/page/page_main_goto_exploration_night.png"
+        },
+        {
+          "type": "template",
+          "roi": [
+            100,
+            58,
+            800,
+            380
+          ],
+          "file": "./tasks/GameUi/page/page_main_goto_exploration_gold.png"
         }
       ],
       "confidence": 0.4,
       "source": "learned",
-      "last_verified": "2026-12-04",
-      "hits": 4,
+      "last_verified": "2026-12-05",
+      "hits": 7,
       "misses": 0
     },
     {
@@ -56,12 +66,20 @@
             260,
             110
           ]
+        },
+        {
+          "type": "coords",
+          "keyword": "式神录",
+          "xy": [
+            1140,
+            650
+          ]
         }
       ],
       "confidence": 0.4,
       "source": "learned",
-      "last_verified": "2026-12-04",
-      "hits": 2,
+      "last_verified": "2026-12-05",
+      "hits": 3,
       "misses": 0,
       "exec_times_ms": [
         9415
@@ -96,6 +114,106 @@
       ],
       "avg_exec_time_ms": 7354.0,
       "min_exec_time_ms": 7354
+    },
+    {
+      "id": "learned::page_shikigami_records->page_shikigami_detail::20261205",
+      "from": "page_shikigami_records",
+      "to": "page_shikigami_detail",
+      "actions": [
+        {
+          "type": "coords",
+          "keyword": "详情按钮",
+          "xy": [
+            1231,
+            355
+          ]
+        }
+      ],
+      "confidence": 0.4,
+      "source": "learned",
+      "last_verified": "2026-12-05",
+      "hits": 1,
+      "misses": 0
+    },
+    {
+      "id": "learned::page_shikigami_detail->detail_soul_tab::20261205",
+      "from": "page_shikigami_detail",
+      "to": "detail_soul_tab",
+      "actions": [
+        {
+          "type": "coords",
+          "keyword": "御魂菜单",
+          "xy": [
+            1205,
+            266
+          ]
+        }
+      ],
+      "confidence": 0.4,
+      "source": "learned",
+      "last_verified": "2026-12-05",
+      "hits": 1,
+      "misses": 0
+    },
+    {
+      "id": "learned::detail_soul_tab->soul_picker_slot1::20261205",
+      "from": "detail_soul_tab",
+      "to": "soul_picker_slot1",
+      "actions": [
+        {
+          "type": "coords",
+          "keyword": "壹号槽",
+          "xy": [
+            815,
+            100
+          ]
+        }
+      ],
+      "confidence": 0.4,
+      "source": "learned",
+      "last_verified": "2026-12-05",
+      "hits": 1,
+      "misses": 0
+    },
+    {
+      "id": "learned::soul_picker->soul_picker_position_tab::20261205",
+      "from": "soul_picker",
+      "to": "soul_picker_position_tab",
+      "actions": [
+        {
+          "type": "coords",
+          "keyword": "位置页签",
+          "xy": [
+            230,
+            125
+          ]
+        }
+      ],
+      "confidence": 0.4,
+      "source": "learned",
+      "last_verified": "2026-12-05",
+      "hits": 1,
+      "misses": 0
+    },
+    {
+      "id": "learned::soul_picker_position_tab->soul_pos_grid::20261205",
+      "from": "soul_picker_position_tab",
+      "to": "soul_pos_grid",
+      "actions": [
+        {
+          "type": "coords",
+          "keyword": "壹号子页签",
+          "xy": [
+            125,
+            183
+          ]
+        }
+      ],
+      "confidence": 0.4,
+      "source": "learned",
+      "last_verified": "2026-12-05",
+      "hits": 1,
+      "misses": 0
     }
   ]
 }

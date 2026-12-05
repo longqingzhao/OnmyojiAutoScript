@@ -79,27 +79,70 @@ def get_ocr_model():
 
 
 def ocr_region(img, x0, y0, x1, y1, scale=3, ocr=None, min_score=0.5):
-    """OCR 720p 视图的指定区域，返回 [{text, box(区域坐标), score}]。"""
+    """OCR 720p 视图的指定区域，返回 [{text, box(区域坐标), score}]。
+
+    2026-12-05 加缓存层（ocr_mem.ocr_region_cached）：同帧同区域重复扫描零开销；
+    文本结果统一过 ocr_mem.correct() 纠错。ocr_mem 缺失/失败不影响原流程。
+    """
     if ocr is None:
         ocr = get_ocr_model()
-    reg = img[y0:y1, x0:x1]
-    big = cv2.resize(reg, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
-    out = []
-    for b in ocr.detect_and_ocr(big):
-        if getattr(b, 'score', 0) < min_score:
-            continue
-        text = re.sub(r'\s+', '', b.ocr_text or '')
-        for bad, good in OCR_FIX_MAP.items():
-            text = text.replace(bad, good)
-        if not text:
-            continue
-        bx0, by0 = b.box[0]
-        bx1, by1 = b.box[2]
-        out.append({'text': text,
-                    'box': (x0 + bx0 / scale, y0 + by0 / scale,
-                            x0 + bx1 / scale, y0 + by1 / scale),
-                    'score': float(b.score)})
-    return out
+
+    def _compute(img_, x0_, y0_, x1_, y1_, scale_, min_score_):
+        reg = img_[y0_:y1_, x0_:x1_]
+        big = cv2.resize(reg, None, fx=scale_, fy=scale_, interpolation=cv2.INTER_CUBIC)
+        out = []
+        for b in ocr.detect_and_ocr(big):
+            if getattr(b, 'score', 0) < min_score_:
+                continue
+            text = re.sub(r'\s+', '', b.ocr_text or '')
+            for bad, good in OCR_FIX_MAP.items():
+                text = text.replace(bad, good)
+            text = ocr_mem_correct(text)
+            if not text:
+                continue
+            bx0, by0 = b.box[0]
+            bx1, by1 = b.box[2]
+            out.append({'text': text,
+                        'box': (x0_ + bx0 / scale_, y0_ + by0 / scale_,
+                                x0_ + bx1 / scale_, y0_ + by1 / scale_),
+                        'score': float(b.score)})
+        return out
+
+    _om = _load_ocr_mem()
+    if _om is not None:
+        return _om.ocr_region_cached(img, x0, y0, x1, y1, scale=scale,
+                                     min_score=min_score, compute=_compute)
+    return _compute(img, x0, y0, x1, y1, scale, min_score)
+
+
+def _load_ocr_mem():
+    """加载 ocr_mem 模块（进程内单例）；缺失/失败返回 None，不影响原流程。"""
+    mod = globals().get('_OCR_MEM_MOD', False)
+    if mod is not False:
+        return mod
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location(
+            'ocr_mem', str(Path(__file__).resolve().parents[1]
+                            / '.skills' / 'onmyoji-nav' / 'scripts' / 'ocr_mem.py'))
+        mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(mod)
+    except Exception as e:
+        logger.warning(f'ocr_mem load failed, correction disabled: {e}')
+        mod = None
+    globals()['_OCR_MEM_MOD'] = mod
+    return mod
+
+
+def ocr_mem_correct(text):
+    """ocr_mem.correct() 容错包装；失败返回原文。"""
+    om = _load_ocr_mem()
+    if om is None:
+        return text
+    try:
+        return om.correct(text)
+    except Exception:
+        return text
 
 
 def banner_name(img, ocr=None):
@@ -448,7 +491,10 @@ def main():
         images = args.image or ['/home/node/courtyard_720.png']
         scan_dry_run(images, args.out)
     elif args.config:
-        scan_online(args.config, args.out)
+        # 设备互斥约定：外部工具操作设备前必须持 .device.lock（2026-12-05）
+        from device_lock import acquire_or_exit
+        with acquire_or_exit('account_scanner', timeout=10):
+            scan_online(args.config, args.out)
     else:
         parser.error('need --config (online) or --dry-run (offline)')
 

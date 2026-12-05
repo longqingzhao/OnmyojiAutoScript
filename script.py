@@ -26,7 +26,7 @@ from threading import Thread
 from multiprocessing.queues import Queue
 
 
-from module.config.utils import convert_to_underscore
+from module.config.utils import convert_to_underscore, DEFAULT_TIME
 from module.config.config import Config
 from module.config.config_model import ConfigModel
 from module.config.instance_guard import InstanceGuard
@@ -319,6 +319,19 @@ class Script:
 
             if self.config.should_reload():
                 return False
+
+            # 自身 task_call 已把某任务排到当前时刻（如 GamePageUnknown 后
+            # 排队 Restart），但文件 mtime 未被外部改动、should_reload 不触发；
+            # 周期性刷新配置，发现到期任务立即中断等待去执行。
+            try:
+                pending = min(
+                    (t.scheduler.next_run for t in self.config.pending_task),
+                    default=None)
+                if pending is not None and pending <= datetime.now():
+                    logger.info(f'Task due while waiting: break wait_until')
+                    return False
+            except Exception:
+                pass
 
     def get_next_task(self) -> str:
         """
@@ -733,10 +746,30 @@ class Script:
                     title=f'{I18n.trans_zh_cn(task)}{task}',
                     content=f"<{self.config_name}> 任务连续失败三次，请上线查看"
                 )
-                # 关闭模拟器
+                # 连败禁用该任务而非退出调度器（2026-12-05）：置 enable=False、
+                # next_run=DEFAULT_TIME(2023) 使其永久落底被 update_scheduler 剔除，
+                # 其余任务继续调度。若最后失败的是关模拟器场景，仍按配置停模拟器但不退出。
+                _task_key = task.lower()
+                _task_conf = getattr(self.config, _task_key, None)
+                if _task_conf is not None and getattr(_task_conf, 'scheduler', None) is not None:
+                    try:
+                        _task_conf.scheduler.enable = False
+                        _task_conf.scheduler.next_run = DEFAULT_TIME
+                        logger.critical(f'Task `{task}` disabled automatically '
+                                        f'(scheduler.enable=False), other tasks continue')
+                    except Exception as e:
+                        logger.warning(f'Failed to disable task `{task}`: {e}')
                 if self.config.script.error.error_repeated:
-                    self.device.emulator_stop()
-                exit(1)
+                    try:
+                        self.device.emulator_stop()
+                    except Exception as e:
+                        logger.warning(f'emulator_stop after disable failed: {e}')
+                self.config.notifier.push(
+                    title=f'{I18n.trans_zh_cn(task)}{task}',
+                    content=f"<{self.config_name}> 任务 {task} 连续失败已自动禁用，其余任务继续"
+                )
+                del_cached_property(self, 'config')
+                continue
 
             if success:
                 del_cached_property(self, 'config')

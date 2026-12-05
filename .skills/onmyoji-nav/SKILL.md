@@ -162,3 +162,10 @@ python3 .skills/onmyoji-nav/scripts/self_learn.py --dry-run
 `tasks/GameUi/hotfix_assets.py` 的 `apply_gameui_hotfix()` 已改为：
 nav 知识库（graph+learned，confidence 降序）优先 → 全 miss 回退原硬编码模板/OCR 动作 →
 成功导航自动 `nav_db.py record` 回写 nav_learned.json。nav 文件缺失/损坏不影响原流程。
+
+## 8. 设备互斥约定（2026-12-05）
+
+scripts/lineup_switcher.py 入口已接入 `dev_tools/device_lock.py` 的 `.device.lock`
+（flock）：其他外部工具（扫描器/评估）持锁期间调用会打印"设备忙"并 exit 3。
+调度器本体不强制接锁（它是主要使用者）；**所有外部工具操作设备前必须 acquire**：
+`from device_lock import acquire_or_exit; with acquire_or_exit('tool', timeout=10): ...`
