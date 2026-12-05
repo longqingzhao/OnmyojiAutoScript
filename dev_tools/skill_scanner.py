@@ -201,12 +201,9 @@ def scan(out_path, max_cards=0, deadline_ts=0, save_every=10, star_min=6):
                 cy = int(top + 60)
                 if cy < GRID_Y0 or cy > GRID_Y1 - 30:
                     continue
-                tap(cx, cy, wait=0.8)
-                if not is_detail(screenshot()) and True:
-                    tap(*NAV_DETAIL, wait=1.8)
-                else:
-                    tap(*NAV_DETAIL, wait=1.8)
-                tap(*NAV_INFO, wait=1.2)
+                tap(cx, cy, wait=0.5)
+                tap(*NAV_DETAIL, wait=1.6)
+                tap(*NAV_INFO, wait=1.0)
                 pimg = screenshot()
                 r = parse_info(pimg)
                 if r is None:
@@ -239,9 +236,12 @@ def scan(out_path, max_cards=0, deadline_ts=0, save_every=10, star_min=6):
                     if saved % save_every == 0 and saved:
                         save()
                         logger.info(f'progress: {len(seen_names)} shikigami')
-                # 返回式神录
+                # 返回式神录（返回级数自适应：情报->详情->式神录，或情报->式神录）
                 tap(*BACK, wait=1.0)
-                tap(*BACK, wait=1.0)
+                if not is_records(screenshot()):
+                    tap(*BACK, wait=1.0)
+                if not is_records(screenshot()):
+                    tap(*BACK, wait=1.0)
                 if not is_records(screenshot()):
                     go_top()
                     tap(*NAV_RECORDS, wait=4)

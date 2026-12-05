@@ -333,6 +333,14 @@ def parse_popup(img, cell_id=''):
                         val = '+' + val[1:-1]
                 attrs.append((best, val, rolls))
                 continue
+        pairs = split_attr_pairs(l)
+        if len(pairs) >= 2:
+            for nm, vv in pairs:
+                # 平面数值不带 %：去掉「加成」后缀（生命加成+101 -> 生命+101）
+                if '%' not in vv and nm.endswith('加成'):
+                    nm = nm[:-2]
+                attrs.append((nm, vv, None))
+            continue
         if attrs and re.fullmatch(r'\d', l) and attrs[-1][2] is None:
             attrs[-1] = (attrs[-1][0], attrs[-1][1], int(l))
     if not attrs or set_name is None:
@@ -342,6 +350,53 @@ def parse_popup(img, cell_id=''):
     return {'pos': pos, 'set': canon_set(set_name), 'level': level, 'star': star,
             'main': {'name': main_name, 'value': main_val}, 'subs': subs}
 
+
+
+def split_attr_pairs(line):
+    """拆列合并行：'生攻+101+102' -> [(生命,+101),(攻击,+102)]（尽力而为）。"""
+    vals = list(re.finditer(r'[+-]\d+%?', line))
+    if not vals:
+        return []
+    # 名字段 = 各数值段之间的 CJK 段
+    names = []
+    pos = 0
+    for m in vals:
+        names.append(line[pos:m.start()])
+        pos = m.end()
+    tail = line[pos:]
+    # 首段可能含首名字；逐段贪心切 ATTR_NAMES
+    def split_names(seg):
+        out = []
+        i = 0
+        while i < len(seg):
+            hit = None
+            for cand in sorted(ATTR_NAMES, key=len, reverse=True):
+                # 允许段内字符乱序/缺字的近似：前缀 2 字匹配或单字匹配
+                if seg[i:i+len(cand)] == cand:
+                    hit = cand; i += len(cand); break
+            if hit is None:
+                # 单字近似匹配（'生'->生命, '速'->速度）
+                one = None
+                for cand in ATTR_NAMES:
+                    if seg[i] == cand[0]:
+                        one = cand; break
+                if one:
+                    out.append(one); i += 1; continue
+                i += 1; continue
+            out.append(hit)
+        return out
+    pairs = []
+    seq = []
+    if vals[0].start() > 0:
+        seq.extend(split_names(names[0]))
+    else:
+        seq.extend(split_names(names[0])) if names[0] else None
+    vi = 0
+    for nm in seq:
+        if vi < len(vals):
+            pairs.append((nm, vals[vi].group(0)))
+            vi += 1
+    return pairs
 
 def parse_attr_line(raw, rolls_txt=None):
     """'攻击加成+55%' / '生命+204' -> {'name','value','unit','rolls'}"""

@@ -144,7 +144,7 @@ def recommend(scenario_raw, verbose=True):
             else:
                 # 缺口：优先推荐 secondary 含该位的候选，其次泛用高星
                 sec_hits = [c['name'] for c in cands if c['name'] not in used
-                            and slot_role in c.get('secondary', [])]
+                            and role in c.get('secondary', [])]
                 alt = sec_hits or [c['name'] for c in cands if c['name'] not in used][:3]
                 slots.append({"slot_role": role, "name": None, "gap": True,
                               "soul": slot.get('soul'),
